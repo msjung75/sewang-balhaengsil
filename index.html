@@ -207,7 +207,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const LV={ok:"정상",warn:"주의",fail:"실패",wait:"대기",info:"참고"};
 const TE=new TextEncoder(), TD=new TextDecoder();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let CFG=null, K=null, TOK="", S=null, PING=null, TAB=LS.get("sw-tab","today"), PREDATE=null, SWAPDAY=null, LOADING=false, LASTERR="";
+let CFG=null, K=null, TOK="", S=null, PING=null, TAB=location.hash==="#sources"?"topics":LS.get("sw-tab","today"), PREDATE=null, SWAPDAY=null, LOADING=false, LASTERR="";
 let refreshTimer=null, UPLOADING=false;
 const photoDraft={values:{},selected:new Set()};
 function savePhotoDraft(){
@@ -671,7 +671,7 @@ function openPublishedHistory(id){
 }
 
 // ── 소재 ──
-let TF=LS.get("sw-tf-v2","report"), WF=LS.get("sw-wf","all");
+let TF=location.hash==="#sources"?"report":LS.get("sw-tf-v2","report"), WF=LS.get("sw-wf","all");
 function vTopics(){
   const reqs=(S.requests||[]).filter(r=>r.status==="requested");
   const regs=[["report","📊 오늘 리포트"],["deep","🌏 해외 심층"],["all","추천 전체"],["국내","국내"],["world","해외 뉴스"]];
