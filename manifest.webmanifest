@@ -1,5 +1,5 @@
-{"name":"세왕 인스타 발행실","short_name":"세왕 발행실","start_url":"./","scope":"./","display":"standalone",
- "background_color":"#F3F3F0","theme_color":"#1F5F5B","lang":"ko",
+{"id":"./","name":"세왕 콘텐츠 발행실","short_name":"세왕 발행실","description":"매일 콘텐츠 후보를 고르고, 인스타그램·스토리·유튜브 미리보기와 게시 결과를 확인하는 세왕상사 발행실","start_url":"./","scope":"./","display":"standalone",
+ "background_color":"#F4F6F3","theme_color":"#155B50","lang":"ko","categories":["business","productivity"],"prefer_related_applications":false,
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
   {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},
   {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
