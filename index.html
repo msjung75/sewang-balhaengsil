@@ -671,10 +671,10 @@ function openPublishedHistory(id){
 }
 
 // ── 소재 ──
-let TF=LS.get("sw-tf","deep"), WF=LS.get("sw-wf","all");
+let TF=LS.get("sw-tf-v2","report"), WF=LS.get("sw-wf","all");
 function vTopics(){
   const reqs=(S.requests||[]).filter(r=>r.status==="requested");
-  const regs=[["deep","🌏 해외 심층"],["all","추천 전체"],["국내","국내"],["world","해외 뉴스"]];
+  const regs=[["report","📊 오늘 리포트"],["deep","🌏 해외 심층"],["all","추천 전체"],["국내","국내"],["world","해외 뉴스"]];
   const T=(S.topics||[]).filter(t=>TF==="all"||(TF==="국내"&&t.region==="국내"));
   $("#main").innerHTML=`${dailyChoices()}${SWAPDAY?`<div class="alert warn">${dlabel(SWAPDAY)} ${SWAPDAY.slice(5)} 회차를 바꿀 새 주제를 고르세요 — 기존 회차는 '날짜 없는 회차'로 빠집니다 <button class="btn sm" id="swx" style="margin-left:6px">취소</button></div>`:""}${PREDATE?`<div class="alert info">${dlabel(PREDATE)} ${PREDATE.slice(5)}에 올릴 소재를 고르세요 <button class="btn sm" id="pdx" style="margin-left:6px">해제</button></div>`:""}
    ${reqs.length?`<h2>만드는 중인 요청</h2>${reqs.map(r=>`<div class="card" data-req="${esc(r.id)}"><div class="ttl">${esc(r.title_ko||r.title)}</div>
@@ -682,7 +682,7 @@ function vTopics(){
      ${r.note?`<div class="sub">메모: ${esc(r.note)}</div>`:""}</div>`).join("")}`:""}
    <div class="acts" style="margin:6px 0 4px"><button class="btn primary" id="own">✏️ 직접 주제 쓰기</button></div>
    <div class="seg" style="margin-top:14px">${regs.map(([k,l])=>`<button data-r="${k}" class="${TF===k?"on":""}">${l}</button>`).join("")}</div>
-   ${TF==="deep"?deepView():TF==="world"?worldView():`<p class="sub">뉴스·인허가·인스타 반응으로 점수순 · ${esc((S.collected.news||"").slice(5,16))} 수집</p>
+   ${TF==="report"?discoveryView():TF==="deep"?deepView():TF==="world"?worldView():`<p class="sub">뉴스·인허가·인스타 반응으로 점수순 · ${esc((S.collected.news||"").slice(5,16))} 수집</p>
    ${T.map(t=>`<div class="card" data-topic="${esc(t.id)}"><div class="ttl">${esc(t.title_ko||t.title)}</div>
      ${t.title_ko&&t.title_ko!==t.title?`<div class="sub">${esc(t.title)}</div>`:""}
      <div class="meta">${esc(t.src)} · ${esc(t.region)} · <span class="badge">${esc(t.category)}</span>${kindBadge(t.format)}${t.status==="requested"?`<span class="badge warn">요청됨 ${esc((t.requested_for||"").slice(5))}</span>`:""}</div>
@@ -691,14 +691,24 @@ function vTopics(){
   $$("[data-deep]").forEach(c=>c.onclick=ev=>{if(ev.target.closest("a"))return;const [ri,ii]=c.dataset.deep.split("_").map(Number);deepSheet(S.deep[ri].items[ii])});
   $$("[data-w]").forEach(c=>c.onclick=()=>{const w=S.world[+c.dataset.w];topicSheet({id:"w_"+c.dataset.w,title:w.title,title_ko:w.title_ko,url:w.url,src:w.src,pub:w.pub,region:w.region,category:"해외리포트",format:"카드",angle:"해외 흐름 — 한국 사장님 가게에 적용하면?",flags:w.flags||[],digest:w.digest})});
   $$("[data-wf]").forEach(b=>b.onclick=()=>{WF=b.dataset.wf;LS.set("sw-wf",WF);render()});
-  $$("[data-r]").forEach(b=>b.onclick=()=>{TF=b.dataset.r;LS.set("sw-tf",TF);render()});
+  $$("[data-r]").forEach(b=>b.onclick=()=>{TF=b.dataset.r;LS.set("sw-tf-v2",TF);render()});
   $$("[data-topic]").forEach(c=>c.onclick=()=>topicSheet(S.topics.find(t=>t.id===c.dataset.topic)));
   $$("[data-req]").forEach(c=>c.onclick=()=>reqSheet(S.requests.find(r=>r.id===c.dataset.req)));
   $("#own").onclick=()=>topicSheet(null);
+  if($("#discoveryRefresh"))$("#discoveryRefresh").onclick=async()=>{try{await send("discovery_collect",{},"국내외 기사·연결 모니터 가져오기");toast("수집 요청을 보냈습니다. 완료 후 목록을 갱신합니다.")}catch(e){toast(e.message)}};
+  $$('[data-discovery-filter]').forEach(b=>b.onclick=()=>{DF=b.dataset.discoveryFilter;render()});
+  $$('[data-discovery-item]').forEach(b=>b.onclick=()=>{const x=(S.discovery?.items||[])[+b.dataset.discoveryItem];topicSheet({id:x.id,title:x.title,title_ko:x.title,url:x.url,src:x.source,region:x.region||x.group,category:x.region==='국내'?'그집이술':'해외리포트',format:'카드',angle:x.angle||'점주 메뉴·발주·운영 관점에서 검토',flags:[x.verification||'원문 사실 확인 필요'],digest:x.summary?{points:[x.summary],url:x.url}:null})});
   $$("[data-daily-select]").forEach(button=>button.onclick=async()=>{button.disabled=true;try{await send("daily_select",{candidate_id:button.dataset.dailySelect},"매일 콘텐츠 주제 선택");button.textContent="선택 요청 보냄"}catch(error){button.disabled=false;toast(error.message)}});
   if($("#dailyResearch")) $("#dailyResearch").onclick=async()=>{try{await send("daily_run",{phase:"research"},"매일 주제 조사");toast("후보 조사 요청을 보냈습니다")}catch(error){toast(error.message)}};
   if($("#pdx")) $("#pdx").onclick=()=>{PREDATE=null;render()};
   if($("#swx")) $("#swx").onclick=()=>{SWAPDAY=null;render()};
+}
+let DF="전체";
+function discoveryView(){
+ const d=S.discovery||{},all=d.items||[],groups=['전체',...(d.groups||[])],rows=all.map((x,i)=>({...x,index:i})).filter(x=>DF==='전체'||x.group===DF);
+ return `<div class="card"><h2>세왕 신규업장·SNS 리포트</h2><p class="sub">뉴스 수집 ${esc(d.news_at||'확인 필요')}<br>SNS 모니터 원자료 ${esc(d.sns_at||'시각 미확인')} · 편집 리포트 ${esc(d.report_date||'아직 없음')}</p><button id="discoveryRefresh" class="btn primary block">국내외 기사·연결 모니터 가져오기</button><p class="sub">${esc(d.note||'원문 확인 후 소재를 선택하세요.')}</p>${d.status?.status==='running'?'<p class="alert info">기사 수집 중입니다.</p>':''}</div>
+ <div class="acts" style="flex-wrap:wrap">${groups.map(g=>`<button class="btn sm ${DF===g?'primary':''}" data-discovery-filter="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+ ${rows.slice(0,80).map(x=>`<article class="card"><div class="meta">${esc(x.group)} · ${esc(x.source||'출처 확인 필요')} · ${esc(x.published_at||x.report_date||'날짜 미확인')}</div><h3>${esc(x.title)}</h3>${x.summary?`<p>${esc(x.summary)}</p>`:''}${typeof x.views==='number'?`<p class="sub">관측 조회수 ${x.views.toLocaleString('ko-KR')}회 · ${esc(x.observed_at||'관측시각 미확인')}</p>`:''}<p class="sub">${esc(x.verification||'본문 검증 전')}</p>${x.angle?`<p class="sub"><b>세왕 관점</b> ${esc(x.angle)}</p>`:''}<div class="acts"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><button class="btn sm primary" data-discovery-item="${x.index}">이 소재로 초안 요청</button></div></article>`).join('')||'<div class="empty">자료가 없습니다. 기사 가져오기를 눌러 주세요.</div>'}`;
 }
 function dailyReferencePosts(candidate){const posts=Array.isArray(candidate.reference_posts)?candidate.reference_posts:[];return posts.length?`<details style="margin-top:10px"><summary class="sub">참고 게시물 반응 · 관측값 ${posts.length}건</summary>${posts.map(post=>`<p class="sub"><a href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">${typeof post.views==='number'&&Number.isFinite(post.views)?post.views.toLocaleString('ko-KR')+'회':'조회수 미확인'} · 참고 게시물 ↗</a><br>게시 ${esc(post.published_at||'날짜 미확인')} · 관측 ${esc(post.observed_at||'시각 미확인')}</p>`).join('')}<p class="sub">기존 문구·사진을 복제하지 않습니다.</p></details>`:''}
 function dailyChoices(){
