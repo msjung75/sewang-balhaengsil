@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세왕 발행실">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="sewang-app-version" content="20261207.6">
+<meta name="sewang-app-version" content="20261208.1">
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
@@ -198,7 +198,7 @@ nav.bot{grid-template-columns:repeat(4,1fr)}.nav-icon{font-size:24px;line-height
   <p id="pwaInstallStatus" class="pwa-install-status" role="status" aria-live="polite"></p>
   <details id="pwaInstallGuide"><summary>설치 방법 보기</summary><div id="pwaInstallInstructions"><ol><li>안드로이드: Chrome 또는 삼성 인터넷에서 이 주소를 여세요.</li><li>브라우저 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</li><li>아이폰: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</li></ol></div><p class="pwa-install-note">설치 후에도 기존 폰 앱 비밀번호로 로그인합니다. 자료 준비와 게시는 맥이 켜져 있을 때 진행됩니다.</p></details></div>
 </section>
-<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261207.6</div><div id="app"></div>
+<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261208.1</div><div id="app"></div>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet"><div class="sh"><h3 id="shT"></h3><button class="btn sm" id="shX">닫기</button></div><div id="shB"></div></div>
 <div class="toast" id="toast"></div>
@@ -534,7 +534,7 @@ function vToday(){
  bind();
 }
 function vMore(){
- $("#main").innerHTML=`<h2>필요할 때 확인하세요</h2><div class="more-list"><button data-phone-tab="cal">지난 게시물·일정 <span>›</span></button><button data-phone-tab="workflow">앞으로의 발행 계획 <span>›</span></button><button data-phone-tab="operations">제작·검토 상세 <span>›</span></button><button id="simpleUpdate">화면 업데이트 <span>↻</span></button></div><details class="section-fold"><summary>연결·운영 정보</summary><p class="sub">최근 자료 ${esc(S.at||'미확인')} · 화면 20261207.6</p><p class="sub">자동 조사 07:15 · 후보 07:30 · 미리보기 08:00</p><p class="sub">스토리·유튜브도 완성본을 확인하고 승인한 뒤 게시합니다.</p><button id="simpleLogout" class="btn">로그아웃</button></details>`;
+ $("#main").innerHTML=`<h2>필요할 때 확인하세요</h2><div class="more-list"><button data-phone-tab="cal">지난 게시물·일정 <span>›</span></button><button data-phone-tab="workflow">앞으로의 발행 계획 <span>›</span></button><button data-phone-tab="operations">제작·검토 상세 <span>›</span></button><button id="simpleUpdate">화면 업데이트 <span>↻</span></button></div><details class="section-fold"><summary>연결·운영 정보</summary><p class="sub">최근 자료 ${esc(S.at||'미확인')} · 화면 20261208.1</p><p class="sub">자동 조사 07:15 · 후보 07:30 · 미리보기 08:00</p><p class="sub">스토리·유튜브도 완성본을 확인하고 승인한 뒤 게시합니다.</p><button id="simpleLogout" class="btn">로그아웃</button></details>`;
  bind();$("#simpleUpdate").onclick=()=>$("#updateApp").click();$("#simpleLogout").onclick=logout;
 }
 function vOperations(){
@@ -743,9 +743,9 @@ function discoveryView(){
 function dailyReferencePosts(candidate){const posts=Array.isArray(candidate.reference_posts)?candidate.reference_posts:[];return posts.length?`<details style="margin-top:10px"><summary class="sub">참고 게시물 반응 · 관측값 ${posts.length}건</summary>${posts.map(post=>`<p class="sub"><a href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">${typeof post.views==='number'&&Number.isFinite(post.views)?post.views.toLocaleString('ko-KR')+'회':'조회수 미확인'} · 참고 게시물 ↗</a><br>게시 ${esc(post.published_at||'날짜 미확인')} · 관측 ${esc(post.observed_at||'시각 미확인')}</p>`).join('')}<p class="sub">기존 문구·사진을 복제하지 않습니다.</p></details>`:''}
 function dailyChoices(){
   const daily=S.daily;if(!daily)return "";
-  const config=daily.config||{},rows=daily.candidates||[],labels={clear:"중복 신호 없음",verified:"출처 확인됨",ok:"확인됨",blocked:"중복 검토 필요",duplicate:"중복 검토 필요",unknown:"확인 부족",unverified:"출처 확인 대기",pending:"확인 대기",review:"중복 검토 필요"};
+  const config=daily.config||{},rows=(daily.candidates||[]).filter(c=>c.duplicate?.status==="clear"&&["owner_photos","verified"].includes(c.source?.status)),labels={clear:"중복 신호 없음",verified:"출처 확인됨",ok:"확인됨",blocked:"중복 검토 필요",duplicate:"중복 검토 필요",unknown:"확인 부족",unverified:"출처 확인 대기",pending:"확인 대기",review:"중복 검토 필요"};
   const status=value=>typeof value==="object"?value?.status:value;
-  return `<section class="card" style="border-color:var(--accent)"><div class="meta">매일 ${esc(config.research_time||"07:30")} 후보 · ${esc(config.preview_time||"08:00")} 미리보기</div><div class="ttl">오늘의 콘텐츠를 골라 주세요</div><p class="sub">거래처 사진 우선 · 선택한 주제를 준비한 뒤 텔레그램에서 승인받습니다.</p><p class="sub">매일 회차의 최종 승인은 텔레그램의 <b>세 채널 승인·게시</b>에서 해 주세요. 인스타 피드·스토리·유튜브 완성본을 함께 확인합니다.</p>${daily.last_error?`<div class="alert warn">${esc(daily.last_error)}</div>`:""}${rows.map((candidate,index)=>{const chosen=daily.selected_id===candidate.id||candidate.selected,customer=["customer","photo","거래처","거래처사진"].includes(candidate.type),dup=status(candidate.duplicate||candidate.duplicate_audit)||"unknown",source=status(candidate.source||candidate.source_audit)||(candidate.source_verified?"verified":"unknown");return `<div style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px"><div class="meta"><span class="badge ${customer?"ok":""}">${customer?"거래처 사진 우선":index===0?"추천 1순위":"트렌드 후보"}</span>${chosen?'<span class="badge ok">선택한 주제</span>':""}</div><div class="ttl">${esc(candidate.title_ko||candidate.title)}</div><p class="sub">${esc(candidate.reason||candidate.angle||"")}</p>${dailyReferencePosts(candidate)}<div class="meta">${esc(labels[dup]||dup)} · ${esc(labels[source]||source)}</div><button class="btn sm ${chosen?"":"primary"}" style="margin-top:10px" data-daily-select="${esc(candidate.id)}" ${chosen?"disabled":""}>${chosen?(daily.phase==="needs_review"?"중복·출처 검토 필요":"이 주제로 준비 중"):"이 주제로 선택"}</button></div>`}).join("")||'<p class="sub">오늘 후보를 준비하고 있습니다.</p>'}<div class="acts"><button class="btn sm" id="dailyResearch">후보 다시 조사</button></div></section>`;
+  return `<section class="card" style="border-color:var(--accent)"><div class="meta">매일 ${esc(config.research_time||"07:30")} 준비 안내 · ${esc(config.preview_time||"08:00")} 미리보기</div><div class="ttl">제가 준비하는 오늘의 콘텐츠</div><p class="sub">거래처 사진을 먼저 검토하고 제가 주제를 정해 완성합니다. 바꾸고 싶을 때만 다른 주제를 선택하세요.</p><p class="sub">매일 회차의 최종 승인은 텔레그램의 <b>세 채널 승인·게시</b>에서 해 주세요. 인스타 피드·스토리·유튜브 완성본을 함께 확인합니다.</p>${daily.last_error?`<div class="alert warn">${esc(daily.last_error)}</div>`:""}${rows.map((candidate,index)=>{const chosen=daily.selected_id===candidate.id||candidate.selected,customer=["customer","photo","거래처","거래처사진"].includes(candidate.type),dup=status(candidate.duplicate||candidate.duplicate_audit)||"unknown",source=status(candidate.source||candidate.source_audit)||(candidate.source_verified?"verified":"unknown");return `<div style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px"><div class="meta"><span class="badge ${customer?"ok":""}">${customer?"거래처 사진 우선":index===0?"추천 1순위":"트렌드 후보"}</span>${chosen?'<span class="badge ok">선택한 주제</span>':""}</div><div class="ttl">${esc(candidate.title_ko||candidate.title)}</div><p class="sub">${esc(candidate.reason||candidate.angle||"")}</p>${dailyReferencePosts(candidate)}<div class="meta">${esc(labels[dup]||dup)} · ${esc(labels[source]||source)}</div><button class="btn sm ${chosen?"":"primary"}" style="margin-top:10px" data-daily-select="${esc(candidate.id)}" ${chosen?"disabled":""}>${chosen?(daily.phase==="needs_review"?"중복·출처 검토 필요":"이 주제로 준비 중"):"이 주제로 선택"}</button></div>`}).join("")||'<p class="sub">제가 소재를 조사하고 있습니다. 후보를 직접 고르실 필요는 없습니다.</p>'}<div class="acts"><button class="btn sm" id="dailyResearch">후보 다시 조사</button></div></section>`;
 }
 function deepView(){
   const D=S.deep||[];
