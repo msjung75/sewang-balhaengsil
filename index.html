@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세왕 발행실">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="sewang-app-version" content="20261207.3">
+<meta name="sewang-app-version" content="20261207.4">
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
@@ -196,7 +196,7 @@ details[open]>summary{margin-bottom:10px}pre.src{font-size:14px;line-height:1.85
   <p id="pwaInstallStatus" class="pwa-install-status" role="status" aria-live="polite"></p>
   <details id="pwaInstallGuide"><summary>설치 방법 보기</summary><div id="pwaInstallInstructions"><ol><li>안드로이드: Chrome 또는 삼성 인터넷에서 이 주소를 여세요.</li><li>브라우저 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</li><li>아이폰: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</li></ol></div><p class="pwa-install-note">설치 후에도 기존 폰 앱 비밀번호로 로그인합니다. 자료 준비와 게시는 맥이 켜져 있을 때 진행됩니다.</p></details></div>
 </section>
-<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261207.3</div><div id="app"></div>
+<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261207.4</div><div id="app"></div>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet"><div class="sh"><h3 id="shT"></h3><button class="btn sm" id="shX">닫기</button></div><div id="shB"></div></div>
 <div class="toast" id="toast"></div>
@@ -265,11 +265,19 @@ async function request(url,options={},timeout=45000){
   finally{clearTimeout(timer)}
 }
 async function ghRaw(path){
-  const r=await request(`${API()}/repos/${CFG.repo}/contents/${path}?ref=data&t=${Date.now()}`,{cache:"no-store",
-    headers:{Authorization:"Bearer "+TOK,Accept:"application/vnd.github.raw","X-GitHub-Api-Version":"2022-11-28"}});
-  if(r.status===404) return null;
-  if(!r.ok) throw new Error("GitHub "+r.status+(r.status===401?" — 연결 토큰이 만료되거나 취소되었습니다. 맥 발행실에서 폰 앱 연결을 갱신해 주세요":""));
-  return new Uint8Array(await r.arrayBuffer());
+  const headers={Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  const r=await request(`${API()}/repos/${CFG.repo}/contents/${path}?ref=data&t=${Date.now()}`,{cache:"no-store",headers});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error("GitHub "+r.status+(r.status===401?" — 연결 토큰을 확인해 주세요":""));
+  const meta=await r.json();
+  if(!/^[a-f0-9]{40,64}$/.test(meta.sha||""))throw new Error("자료 원본 식별자를 확인하지 못했습니다");
+  const raw=await request(`${API()}/repos/${CFG.repo}/git/blobs/${meta.sha}`,{cache:"no-store",headers});
+  if(!raw.ok)throw new Error("자료 원본 수신 실패 "+raw.status);
+  const blob=await raw.json();
+  if(blob.encoding!=="base64")throw new Error("자료 원본 형식 확인 필요");
+  const bytes=b64d(blob.content.replace(/\s/g,""));
+  if(bytes.length!==blob.size)throw new Error("자료 원본 길이 확인 필요");
+  return bytes;
 }
 async function ghPut(path,bytes,msg){
   const r=await request(`${API()}/repos/${CFG.repo}/contents/${path}`,{method:"PUT",
