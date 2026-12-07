@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세왕 발행실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
@@ -183,13 +184,21 @@ details[open]>summary{margin-bottom:10px}pre.src{font-size:14px;line-height:1.85
 @media (max-width:359px){main{padding-left:14px;padding-right:14px}.top{padding-left:16px;padding-right:16px}.card{padding:16px}.th{width:64px;height:84px}.row{gap:11px}nav.bot button{font-size:12px;padding-left:0;padding-right:0}.approval-hero{padding:20px 16px}.hero-stats>div{padding:0 5px}.hero-stats span{font-size:13px}.top h1{font-size:20px}.top h1 .btn{padding-left:10px;padding-right:10px}}
 @media (min-width:700px){main{padding:28px 28px calc(112px + env(safe-area-inset-bottom))}.approval-hero{padding:26px}.hero-stats b{font-size:29px}.card{padding:22px}.sheet{max-height:90vh}.hero-next .btn{width:auto;min-width:220px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+.pwa-install{max-width:800px;margin:16px auto 0;padding:0 20px}.pwa-install-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}.pwa-install-head{display:flex;align-items:center;gap:12px}.pwa-install-head img{width:48px;height:48px;border-radius:12px;flex:none}.pwa-install-copy{flex:1;min-width:0}.pwa-install-copy strong{font-size:16px;display:block}.pwa-install-copy p{font-size:13px;color:var(--muted);margin:3px 0 0}.pwa-install .btn{flex:none;min-height:44px}.pwa-install details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.pwa-install summary{color:var(--accent-ink);font-size:13px;font-weight:650;cursor:pointer}.pwa-install ol{padding-left:22px;margin:10px 0 6px;font-size:14px}.pwa-install li{margin:7px 0}.pwa-install-note{font-size:12px;color:var(--muted);margin:10px 0 0}.pwa-install-status{font-size:12px;color:var(--ok);margin:8px 0 0}.pwa-install-status:empty{display:none}body:has(.pwa-install) .login{min-height:calc(100svh - 148px)}body[data-app-installed=true] .pwa-install-box{padding:12px 16px}body[data-app-installed=true] .pwa-install-head img{width:36px;height:36px}body[data-app-installed=true] .pwa-install-copy strong{font-size:14px}@media(max-width:420px){.pwa-install{padding:0 14px;margin-top:12px}.pwa-install-head{flex-wrap:wrap}.pwa-install .btn{margin-left:60px;width:calc(100% - 60px)}.pwa-install-copy p{font-size:12px}}
+#pwaInstallButton[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<section class="pwa-install" id="pwaInstall" aria-label="휴대폰 앱 설치">
+  <div class="pwa-install-box"><div class="pwa-install-head"><img src="icons/icon-192.png" alt=""><div class="pwa-install-copy"><strong id="pwaInstallTitle">세왕 발행실을 홈 화면에</strong><p id="pwaInstallDescription">앱 아이콘으로 후보와 미리보기를 바로 확인하세요.</p></div><button type="button" class="btn primary" id="pwaInstallButton" aria-controls="pwaInstallGuide">휴대폰에 설치</button></div>
+  <p id="pwaInstallStatus" class="pwa-install-status" role="status" aria-live="polite"></p>
+  <details id="pwaInstallGuide"><summary>설치 방법 보기</summary><div id="pwaInstallInstructions"><ol><li>안드로이드: Chrome 또는 삼성 인터넷에서 이 주소를 여세요.</li><li>브라우저 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</li><li>아이폰: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</li></ol></div><p class="pwa-install-note">설치 후에도 기존 폰 앱 비밀번호로 로그인합니다. 자료 준비와 게시는 맥이 켜져 있을 때 진행됩니다.</p></details></div>
+</section>
 <div id="app"></div>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet"><div class="sh"><h3 id="shT"></h3><button class="btn sm" id="shX">닫기</button></div><div id="shB"></div></div>
 <div class="toast" id="toast"></div>
+<script src="pwa_install.js" defer></script>
 
 <script>
 "use strict";
