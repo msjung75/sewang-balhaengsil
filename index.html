@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세왕 발행실">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="sewang-app-version" content="20261207.4">
+<meta name="sewang-app-version" content="20261207.5">
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
@@ -188,6 +188,8 @@ details[open]>summary{margin-bottom:10px}pre.src{font-size:14px;line-height:1.85
 .pwa-install{max-width:800px;margin:16px auto 0;padding:0 20px}.pwa-install-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}.pwa-install-head{display:flex;align-items:center;gap:12px}.pwa-install-head img{width:48px;height:48px;border-radius:12px;flex:none}.pwa-install-copy{flex:1;min-width:0}.pwa-install-copy strong{font-size:16px;display:block}.pwa-install-copy p{font-size:13px;color:var(--muted);margin:3px 0 0}.pwa-install .btn{flex:none;min-height:44px}.pwa-install details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.pwa-install summary{color:var(--accent-ink);font-size:13px;font-weight:650;cursor:pointer}.pwa-install ol{padding-left:22px;margin:10px 0 6px;font-size:14px}.pwa-install li{margin:7px 0}.pwa-install-note{font-size:12px;color:var(--muted);margin:10px 0 0}.pwa-install-status{font-size:12px;color:var(--ok);margin:8px 0 0}.pwa-install-status:empty{display:none}body:has(.pwa-install) .login{min-height:calc(100svh - 148px)}body[data-app-installed=true] .pwa-install-box{padding:12px 16px}body[data-app-installed=true] .pwa-install-head img{width:36px;height:36px}body[data-app-installed=true] .pwa-install-copy strong{font-size:14px}@media(max-width:420px){.pwa-install{padding:0 14px;margin-top:12px}.pwa-install-head{flex-wrap:wrap}.pwa-install .btn{margin-left:60px;width:calc(100% - 60px)}.pwa-install-copy p{font-size:12px}}
 #pwaInstallButton[hidden]{display:none!important}
 @media(max-width:540px){.top h1{flex-wrap:wrap;gap:6px}.top h1>span{display:none}.top h1 .btn{font-size:12px;padding:6px 9px;min-height:38px}#sourcesShortcut{margin-left:auto}#updateApp{font-size:11px}}
+
+nav.bot{grid-template-columns:repeat(4,1fr)}.nav-icon{font-size:24px;line-height:1.15}.app-tools{position:relative;font-size:12px;font-weight:400}.app-tools summary{padding:8px;cursor:pointer}.app-tools[open]{background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:10px}.app-tools .btn{display:block;width:100%;white-space:nowrap;margin-top:5px}.simple-hero{padding:26px 22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;margin:12px 0 18px}.simple-kicker{font-size:13px;color:var(--muted);margin-bottom:14px}.simple-hero h2{font-size:27px;line-height:1.4;margin:0 0 14px;letter-spacing:-.03em;word-break:keep-all}.simple-hero p{font-size:15px;color:var(--muted);margin-bottom:15px}.simple-stage{margin:20px 0 10px;font-size:14px;color:var(--accent);font-weight:650}.simple-next{background:var(--surface-2);border-radius:10px;padding:14px;font-size:14px;margin-bottom:14px}.simple-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.simple-shortcuts button{text-align:left;color:var(--ink);padding:18px 14px;cursor:pointer}.simple-shortcuts b{display:block;font-size:16px}.simple-shortcuts span{display:block;color:var(--muted);font-size:12px;margin-top:7px}.more-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}.more-list button{width:100%;min-height:58px;padding:15px 18px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;color:var(--ink)}.more-list button span{float:right;color:var(--muted)}.simple-hero .btn{min-height:48px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -196,7 +198,7 @@ details[open]>summary{margin-bottom:10px}pre.src{font-size:14px;line-height:1.85
   <p id="pwaInstallStatus" class="pwa-install-status" role="status" aria-live="polite"></p>
   <details id="pwaInstallGuide"><summary>설치 방법 보기</summary><div id="pwaInstallInstructions"><ol><li>안드로이드: Chrome 또는 삼성 인터넷에서 이 주소를 여세요.</li><li>브라우저 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</li><li>아이폰: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</li></ol></div><p class="pwa-install-note">설치 후에도 기존 폰 앱 비밀번호로 로그인합니다. 자료 준비와 게시는 맥이 켜져 있을 때 진행됩니다.</p></details></div>
 </section>
-<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261207.4</div><div id="app"></div>
+<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261207.5</div><div id="app"></div>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet"><div class="sh"><h3 id="shT"></h3><button class="btn sm" id="shX">닫기</button></div><div id="shB"></div></div>
 <div class="toast" id="toast"></div>
@@ -209,7 +211,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const LV={ok:"정상",warn:"주의",fail:"실패",wait:"대기",info:"참고"};
 const TE=new TextEncoder(), TD=new TextDecoder();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let CFG=null, K=null, TOK="", S=null, PING=null, TAB=location.hash==="#sources"?"topics":LS.get("sw-tab","today"), PREDATE=null, SWAPDAY=null, LOADING=false, LASTERR="";
+let CFG=null, K=null, TOK="", S=null, PING=null, TAB=location.hash==="#sources"?"topics":"today", PREDATE=null, SWAPDAY=null, LOADING=false, LASTERR="";
 let refreshTimer=null, UPLOADING=false;
 const photoDraft={values:{},selected:new Set()};
 function savePhotoDraft(){
@@ -383,9 +385,9 @@ async function load(quiet){
 function start(){
   savePhotoDraft();
   clearInterval(refreshTimer);
-  $("#app").innerHTML=`<div class="top"><h1><img src="icons/icon-192.png" alt="">세왕 발행실<span style="flex:1"></span><button class="btn sm primary" id="sourcesShortcut">기사·SNS</button><button class="btn sm" id="rf">새로고침</button><button class="btn sm" id="updateApp">화면 업데이트</button></h1><div class="st" id="stl"></div></div>
+  $("#app").innerHTML=`<div class="top"><h1><img src="icons/icon-192.png" alt="">세왕 발행실<span style="flex:1"></span><button class="btn sm" id="rf" aria-label="자료 새로고침">새로고침</button><details class="app-tools"><summary>도움</summary><button class="btn sm" id="sourcesShortcut">기사·SNS 열기</button><button class="btn sm" id="updateApp">화면 업데이트</button></details></h1><div class="st" id="stl"></div></div>
   <main id="main"><div class="empty">불러오는 중…</div></main>
-  <nav class="bot" aria-label="발행실 메뉴">${[["today","오늘",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["workflow","계획",'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'],["cal","일정·기록",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["topics","기사·SNS",'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'],["photo","사진",'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>']].map(([k,l,i])=>`<button data-tab="${k}" aria-label="${k==='photo'?'사진 보내기':esc(l)}" class="${TAB===k?"on":""}"><svg viewBox="0 0 24 24">${i}</svg>${l}</button>`).join("")}</nav>`;
+  <nav class="bot" aria-label="발행실 메뉴">${[["today","내일 할 일","◉"],["photo","사진 보내기","＋"],["topics","기사·SNS","⌕"],["more","더보기","☰"]].map(([k,l,icon])=>`<button data-tab="${k}" aria-label="${esc(l)}" class="${TAB===k?"on":""}"><span class="nav-icon" aria-hidden="true">${icon}</span>${l}</button>`).join("")}</nav>`;
   $$("nav.bot button").forEach(b=>b.onclick=()=>{if(UPLOADING)return toast("사진 전송이 끝날 때까지 기다려 주세요");savePhotoDraft();TAB=b.dataset.tab;if(TAB==="topics")TF="report";LS.set("sw-tab",TAB);$$("nav.bot button").forEach(x=>x.classList.toggle("on",x===b));render();window.scrollTo(0,0)});
   $("#rf").onclick=()=>load();
   $("#sourcesShortcut").onclick=()=>{if(UPLOADING)return toast("사진 전송 후 열어 주세요");savePhotoDraft();TAB="topics";TF="report";LS.set("sw-tab",TAB);start()};
@@ -399,12 +401,8 @@ window.addEventListener("beforeunload",e=>{if(UPLOADING){e.preventDefault();e.re
 function dlabel(d){if(!S)return d;if(d===S.today)return "오늘";if(d===S.tomorrow)return "내일";const x=new Date(d+"T00:00:00");return `${x.getMonth()+1}/${x.getDate()}(${"일월화수목금토"[x.getDay()]})`}
 function kindBadge(k){return k==="릴스"?`<span class="badge reel">릴스</span>`:k==="카드"?`<span class="badge cardk">카드</span>`:k?`<span class="badge">${esc(k)}</span>`:""}
 function macAge(){const t=PING&&PING.at||S&&S.at;if(!t)return null;return (Date.now()-new Date(t.replace(" ","T")+":00+09:00").getTime())/60000}
-function statusLine(){
-  const a=macAge(), od=(S&&S.health&&S.health.onedrive)||{};
-  const mac=a==null?`<span><i class="dot"></i>맥 확인 중</span>`:a<25?`<span><i class="dot ok"></i>맥 연결됨 ${esc((PING&&PING.at||S.at).slice(11))}</span>`:`<span><i class="dot fail"></i>맥 응답 없음 (${Math.round(a/60)}시간 전) — 맥이 켜져 있는지 확인</span>`;
-  const o=od.installed===false?`<span><i class="dot fail"></i>OneDrive 앱 없음</span>`:od.running===false?`<span><i class="dot fail"></i>OneDrive 꺼짐</span>`:od.running?`<span><i class="dot ${od.cloud_only?"warn":"ok"}"></i>OneDrive ${od.cloud_only?`클라우드 전용 ${od.cloud_only}개`:"정상"}</span>`:"";
-  $("#stl").innerHTML=mac+o+(S?`<span>자료 ${esc(S.at.slice(5))}</span>`:"")+(LASTERR?`<span style="color:var(--fail)">${esc(LASTERR)}</span>`:"");
-}
+function statusLine(){const age=macAge();$("#stl").innerHTML=`<span><i class="dot ${age!=null&&age<25?'ok':'warn'}"></i>${age==null?'연결 확인 중':age<25?'자동 준비 연결됨':'Mac 연결을 확인해 주세요'}</span>${LASTERR?`<span style="color:var(--fail)">${esc(LASTERR)}</span>`:''}`;}
+
 function freeDays(cur){
   if(!S) return [];
   const out=S.days.filter(d=>d.day>S.today&&((!d.folder&&!(d.reqs||[]).some(r=>r.status==="requested"))||d.day===cur)).map(d=>d.day);
@@ -419,7 +417,7 @@ function render(){
   savePhotoDraft();
   statusLine();
   if(!S){$("#main").innerHTML=`<div class="alert warn">${esc(LASTERR||"불러오는 중…")}</div>`;return}
-  ({today:vToday,workflow:vWorkflow,cal:vCal,topics:vTopics,photo:vPhoto}[TAB]||vToday)();
+  ({today:vToday,workflow:vWorkflow,cal:vCal,topics:vTopics,photo:vPhoto,more:vMore,operations:vOperations}[TAB]||vToday)();
   hydrate($("#main"));
 }
 
@@ -521,7 +519,25 @@ function pipeCard(p){
     <div class="acts">${e?`<button class="btn sm primary" data-open="${esc(e.rel)}">${posted?"보기":"보기 · 승인"}</button>`:`<button class="btn sm primary" data-pick="${p.day}">소재 고르기</button>`}
     ${posted&&posted.permalink?`<a class="btn sm" href="${esc(posted.permalink)}" target="_blank" rel="noopener">인스타에서 보기</a>`:""}</div></div>`;
 }
+// Simple home: one next action, with publishing approval kept separate.
+function homeModel(s){
+ const d=s.daily||{},plan=d.next_plan||null,ep=d.episode||{},candidate=(d.candidates||[]).find(x=>x.id===d.selected_id);
+ const actual=!!ep.folder,ready=d.phase==='awaiting_approval'&&!!d.preview?.fingerprint;
+ const upcoming=(s.days||[]).find(x=>x.day>=(s.today||'')&&x.ep&&!x.ep.posted);
+ return {title:actual?(candidate?.title||ep.title||ep.folder):plan?.title||upcoming?.ep?.hook||upcoming?.ep?.title||candidate?.title||'다음 콘텐츠를 준비하고 있어요',
+ date:actual?s.today:plan?.date||upcoming?.day||s.tomorrow,description:actual?'사진·영상과 캡션을 한 번에 확인한 뒤 승인해 주세요.':plan?.description||'새 거래처 사진이 있으면 먼저 준비합니다.',
+ format:plan?.format||'',ready,phase:actual?d.phase:plan?'planned':d.phase,folder:ep.folder||upcoming?.ep?.rel||null};
+}
 function vToday(){
+ const m=homeModel(S),stage=m.ready?'대표님 확인 차례':m.phase==='needs_setup'?'연결 확인 중':m.phase==='needs_review'?'내용 확인 중':m.phase==='drafting'?'콘텐츠 만드는 중':'주제를 정했습니다';
+ $("#main").innerHTML=`<section class="simple-hero"><div class="simple-kicker">${m.ready?'확인할 미리보기':esc(m.date===S.tomorrow?'내일 올릴 콘텐츠':'다음 콘텐츠')} · ${esc(m.date||'')}</div><h2>${esc(m.title)}</h2><p>${esc(m.description)}</p>${m.format?`<span class="badge">${esc(m.format)}</span>`:''}<div class="simple-stage">${esc(stage)}</div>${m.ready?'<a class="btn primary block" href="https://t.me/sewang_insta_bot" target="_blank" rel="noopener">미리보기 확인하고 승인</a>':'<div class="simple-next">오전 8시 텔레그램으로 미리보기를 보내드립니다.<br>대표님이 승인한 뒤 게시합니다.</div>'}<button class="btn block" data-phone-tab="topics">다른 주제 보기</button></section><div class="simple-shortcuts"><button class="card" data-phone-tab="photo"><b>＋ 사진 보내기</b><span>매장 사진과 한 줄 메모</span></button><button class="card" data-phone-tab="topics"><b>⌕ 기사·SNS 찾기</b><span>원문 보고 소재 고르기</span></button></div><details class="section-fold"><summary>최근 요청 · 처리 결과</summary>${pendBox()||'<p>처리할 요청이 없습니다.</p>'}</details>`;
+ bind();
+}
+function vMore(){
+ $("#main").innerHTML=`<h2>필요할 때 확인하세요</h2><div class="more-list"><button data-phone-tab="cal">지난 게시물·일정 <span>›</span></button><button data-phone-tab="workflow">앞으로의 발행 계획 <span>›</span></button><button data-phone-tab="operations">제작·검토 상세 <span>›</span></button><button id="simpleUpdate">화면 업데이트 <span>↻</span></button></div><details class="section-fold"><summary>연결·운영 정보</summary><p class="sub">최근 자료 ${esc(S.at||'미확인')} · 화면 20261207.5</p><p class="sub">자동 조사 07:15 · 후보 07:30 · 미리보기 08:00</p><p class="sub">스토리·유튜브도 완성본을 확인하고 승인한 뒤 게시합니다.</p><button id="simpleLogout" class="btn">로그아웃</button></details>`;
+ bind();$("#simpleUpdate").onclick=()=>$("#updateApp").click();$("#simpleLogout").onclick=logout;
+}
+function vOperations(){
   const alerts=S.alerts||[],emptyAlerts=alerts.filter(item=>/예약.*없|배정.*없|회차가 없습니다/.test(item.msg||""));
   const visibleAlerts=alerts.filter(item=>!emptyAlerts.includes(item));
   const pipelines=S.pipelines||[],active=pipelines.filter(item=>item.folder||item.rel),empty=pipelines.filter(item=>!active.includes(item));
@@ -688,12 +704,12 @@ function vTopics(){
   const reqs=(S.requests||[]).filter(r=>r.status==="requested");
   const regs=[["report","📊 오늘 리포트"],["deep","🌏 해외 심층"],["all","추천 전체"],["국내","국내"],["world","해외 뉴스"]];
   const T=(S.topics||[]).filter(t=>TF==="all"||(TF==="국내"&&t.region==="국내"));
-  $("#main").innerHTML=`${dailyChoices()}${SWAPDAY?`<div class="alert warn">${dlabel(SWAPDAY)} ${SWAPDAY.slice(5)} 회차를 바꿀 새 주제를 고르세요 — 기존 회차는 '날짜 없는 회차'로 빠집니다 <button class="btn sm" id="swx" style="margin-left:6px">취소</button></div>`:""}${PREDATE?`<div class="alert info">${dlabel(PREDATE)} ${PREDATE.slice(5)}에 올릴 소재를 고르세요 <button class="btn sm" id="pdx" style="margin-left:6px">해제</button></div>`:""}
+  $("#main").innerHTML=`<details class="section-fold"><summary>추천 주제 보기</summary>${dailyChoices()}</details>${SWAPDAY?`<div class="alert warn">${dlabel(SWAPDAY)} ${SWAPDAY.slice(5)} 회차를 바꿀 새 주제를 고르세요 — 기존 회차는 '날짜 없는 회차'로 빠집니다 <button class="btn sm" id="swx" style="margin-left:6px">취소</button></div>`:""}${PREDATE?`<div class="alert info">${dlabel(PREDATE)} ${PREDATE.slice(5)}에 올릴 소재를 고르세요 <button class="btn sm" id="pdx" style="margin-left:6px">해제</button></div>`:""}
    ${reqs.length?`<h2>만드는 중인 요청</h2>${reqs.map(r=>`<div class="card" data-req="${esc(r.id)}"><div class="ttl">${esc(r.title_ko||r.title)}</div>
      <div class="meta">${dlabel(r.target_date)} 게시 목표 · ${kindBadge(r.format)}<span class="badge">${esc(r.category||"")}</span>${r.urgent?`<span class="badge warn">급함</span>`:""}</div>
      ${r.note?`<div class="sub">메모: ${esc(r.note)}</div>`:""}</div>`).join("")}`:""}
    <div class="acts" style="margin:6px 0 4px"><button class="btn primary" id="own">✏️ 직접 주제 쓰기</button></div>
-   <div class="seg" style="margin-top:14px">${regs.map(([k,l])=>`<button data-r="${k}" class="${TF===k?"on":""}">${l}</button>`).join("")}</div>
+   <details class="section-fold"><summary>해외 심층·다른 자료 보기</summary><div class="seg" style="margin-top:14px">${regs.map(([k,l])=>`<button data-r="${k}" class="${TF===k?"on":""}">${l}</button>`).join("")}</div></details>
    ${TF==="report"?discoveryView():TF==="deep"?deepView():TF==="world"?worldView():`<p class="sub">뉴스·인허가·인스타 반응으로 점수순 · ${esc((S.collected.news||"").slice(5,16))} 수집</p>
    ${T.map(t=>`<div class="card" data-topic="${esc(t.id)}"><div class="ttl">${esc(t.title_ko||t.title)}</div>
      ${t.title_ko&&t.title_ko!==t.title?`<div class="sub">${esc(t.title)}</div>`:""}
