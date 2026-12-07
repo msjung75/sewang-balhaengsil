@@ -667,7 +667,7 @@ function vTopics(){
   const reqs=(S.requests||[]).filter(r=>r.status==="requested");
   const regs=[["deep","🌏 해외 심층"],["all","추천 전체"],["국내","국내"],["world","해외 뉴스"]];
   const T=(S.topics||[]).filter(t=>TF==="all"||(TF==="국내"&&t.region==="국내"));
-  $("#main").innerHTML=`${SWAPDAY?`<div class="alert warn">${dlabel(SWAPDAY)} ${SWAPDAY.slice(5)} 회차를 바꿀 새 주제를 고르세요 — 기존 회차는 '날짜 없는 회차'로 빠집니다 <button class="btn sm" id="swx" style="margin-left:6px">취소</button></div>`:""}${PREDATE?`<div class="alert info">${dlabel(PREDATE)} ${PREDATE.slice(5)}에 올릴 소재를 고르세요 <button class="btn sm" id="pdx" style="margin-left:6px">해제</button></div>`:""}
+  $("#main").innerHTML=`${dailyChoices()}${SWAPDAY?`<div class="alert warn">${dlabel(SWAPDAY)} ${SWAPDAY.slice(5)} 회차를 바꿀 새 주제를 고르세요 — 기존 회차는 '날짜 없는 회차'로 빠집니다 <button class="btn sm" id="swx" style="margin-left:6px">취소</button></div>`:""}${PREDATE?`<div class="alert info">${dlabel(PREDATE)} ${PREDATE.slice(5)}에 올릴 소재를 고르세요 <button class="btn sm" id="pdx" style="margin-left:6px">해제</button></div>`:""}
    ${reqs.length?`<h2>만드는 중인 요청</h2>${reqs.map(r=>`<div class="card" data-req="${esc(r.id)}"><div class="ttl">${esc(r.title_ko||r.title)}</div>
      <div class="meta">${dlabel(r.target_date)} 게시 목표 · ${kindBadge(r.format)}<span class="badge">${esc(r.category||"")}</span>${r.urgent?`<span class="badge warn">급함</span>`:""}</div>
      ${r.note?`<div class="sub">메모: ${esc(r.note)}</div>`:""}</div>`).join("")}`:""}
@@ -686,8 +686,16 @@ function vTopics(){
   $$("[data-topic]").forEach(c=>c.onclick=()=>topicSheet(S.topics.find(t=>t.id===c.dataset.topic)));
   $$("[data-req]").forEach(c=>c.onclick=()=>reqSheet(S.requests.find(r=>r.id===c.dataset.req)));
   $("#own").onclick=()=>topicSheet(null);
+  $$("[data-daily-select]").forEach(button=>button.onclick=async()=>{button.disabled=true;try{await send("daily_select",{candidate_id:button.dataset.dailySelect},"매일 콘텐츠 주제 선택");button.textContent="선택 요청 보냄"}catch(error){button.disabled=false;toast(error.message)}});
+  if($("#dailyResearch")) $("#dailyResearch").onclick=async()=>{try{await send("daily_run",{phase:"research"},"매일 주제 조사");toast("후보 조사 요청을 보냈습니다")}catch(error){toast(error.message)}};
   if($("#pdx")) $("#pdx").onclick=()=>{PREDATE=null;render()};
   if($("#swx")) $("#swx").onclick=()=>{SWAPDAY=null;render()};
+}
+function dailyChoices(){
+  const daily=S.daily;if(!daily)return "";
+  const config=daily.config||{},rows=daily.candidates||[],labels={clear:"중복 신호 없음",verified:"출처 확인됨",ok:"확인됨",blocked:"중복 검토 필요",duplicate:"중복 검토 필요",unknown:"확인 부족",unverified:"출처 확인 대기",pending:"확인 대기"};
+  const status=value=>typeof value==="object"?value?.status:value;
+  return `<section class="card" style="border-color:var(--accent)"><div class="meta">매일 ${esc(config.research_time||"07:30")} 후보 · ${esc(config.preview_time||"08:00")} 미리보기</div><div class="ttl">오늘의 콘텐츠를 골라 주세요</div><p class="sub">거래처 사진 우선 · 선택한 주제를 준비한 뒤 텔레그램에서 승인받습니다.</p><p class="sub">매일 회차의 최종 승인은 텔레그램의 <b>세 채널 승인·게시</b>에서 해 주세요. 인스타 피드·스토리·유튜브 완성본을 함께 확인합니다.</p>${daily.last_error?`<div class="alert warn">${esc(daily.last_error)}</div>`:""}${rows.map((candidate,index)=>{const chosen=daily.selected_id===candidate.id||candidate.selected,customer=["customer","photo","거래처","거래처사진"].includes(candidate.type),dup=status(candidate.duplicate||candidate.duplicate_audit)||"unknown",source=status(candidate.source||candidate.source_audit)||(candidate.source_verified?"verified":"unknown");return `<div style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px"><div class="meta"><span class="badge ${customer?"ok":""}">${customer?"거래처 사진 우선":index===0?"추천 1순위":"트렌드 후보"}</span>${chosen?'<span class="badge ok">선택한 주제</span>':""}</div><div class="ttl">${esc(candidate.title_ko||candidate.title)}</div><p class="sub">${esc(candidate.reason||candidate.angle||"")}</p><div class="meta">${esc(labels[dup]||dup)} · ${esc(labels[source]||source)}</div><button class="btn sm ${chosen?"":"primary"}" style="margin-top:10px" data-daily-select="${esc(candidate.id)}" ${chosen?"disabled":""}>${chosen?"이 주제로 준비 중":"이 주제로 선택"}</button></div>`}).join("")||'<p class="sub">오늘 후보를 준비하고 있습니다.</p>'}<div class="acts"><button class="btn sm" id="dailyResearch">후보 다시 조사</button></div></section>`;
 }
 function deepView(){
   const D=S.deep||[];
