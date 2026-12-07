@@ -12,6 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세왕 발행실">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="sewang-app-version" content="20261207.3">
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
@@ -194,7 +195,7 @@ details[open]>summary{margin-bottom:10px}pre.src{font-size:14px;line-height:1.85
   <p id="pwaInstallStatus" class="pwa-install-status" role="status" aria-live="polite"></p>
   <details id="pwaInstallGuide"><summary>설치 방법 보기</summary><div id="pwaInstallInstructions"><ol><li>안드로이드: Chrome 또는 삼성 인터넷에서 이 주소를 여세요.</li><li>브라우저 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</li><li>아이폰: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</li></ol></div><p class="pwa-install-note">설치 후에도 기존 폰 앱 비밀번호로 로그인합니다. 자료 준비와 게시는 맥이 켜져 있을 때 진행됩니다.</p></details></div>
 </section>
-<div id="app"></div>
+<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261207.3</div><div id="app"></div>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet"><div class="sh"><h3 id="shT"></h3><button class="btn sm" id="shX">닫기</button></div><div id="shB"></div></div>
 <div class="toast" id="toast"></div>
@@ -373,11 +374,13 @@ async function load(quiet){
 function start(){
   savePhotoDraft();
   clearInterval(refreshTimer);
-  $("#app").innerHTML=`<div class="top"><h1><img src="icons/icon-192.png" alt="">세왕 발행실<span style="flex:1"></span><button class="btn sm" id="rf">새로고침</button></h1><div class="st" id="stl"></div></div>
+  $("#app").innerHTML=`<div class="top"><h1><img src="icons/icon-192.png" alt="">세왕 발행실<span style="flex:1"></span><button class="btn sm primary" id="sourcesShortcut">기사·SNS</button><button class="btn sm" id="rf">새로고침</button><button class="btn sm" id="updateApp">화면 업데이트</button></h1><div class="st" id="stl"></div></div>
   <main id="main"><div class="empty">불러오는 중…</div></main>
-  <nav class="bot" aria-label="발행실 메뉴">${[["today","오늘",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["workflow","계획",'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'],["cal","일정·기록",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["topics","소재",'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'],["photo","사진",'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>']].map(([k,l,i])=>`<button data-tab="${k}" aria-label="${k==='photo'?'사진 보내기':esc(l)}" class="${TAB===k?"on":""}"><svg viewBox="0 0 24 24">${i}</svg>${l}</button>`).join("")}</nav>`;
-  $$("nav.bot button").forEach(b=>b.onclick=()=>{if(UPLOADING)return toast("사진 전송이 끝날 때까지 기다려 주세요");savePhotoDraft();TAB=b.dataset.tab;LS.set("sw-tab",TAB);$$("nav.bot button").forEach(x=>x.classList.toggle("on",x===b));render();window.scrollTo(0,0)});
+  <nav class="bot" aria-label="발행실 메뉴">${[["today","오늘",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["workflow","계획",'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'],["cal","일정·기록",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["topics","기사·SNS",'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'],["photo","사진",'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>']].map(([k,l,i])=>`<button data-tab="${k}" aria-label="${k==='photo'?'사진 보내기':esc(l)}" class="${TAB===k?"on":""}"><svg viewBox="0 0 24 24">${i}</svg>${l}</button>`).join("")}</nav>`;
+  $$("nav.bot button").forEach(b=>b.onclick=()=>{if(UPLOADING)return toast("사진 전송이 끝날 때까지 기다려 주세요");savePhotoDraft();TAB=b.dataset.tab;if(TAB==="topics")TF="report";LS.set("sw-tab",TAB);$$("nav.bot button").forEach(x=>x.classList.toggle("on",x===b));render();window.scrollTo(0,0)});
   $("#rf").onclick=()=>load();
+  $("#sourcesShortcut").onclick=()=>{if(UPLOADING)return toast("사진 전송 후 열어 주세요");savePhotoDraft();TAB="topics";TF="report";LS.set("sw-tab",TAB);start()};
+  $("#updateApp").onclick=()=>{if(UPLOADING||PICK.length)return toast("선택한 사진을 보낸 뒤 화면을 업데이트해 주세요");if($("#sheet").classList.contains("open"))return toast("편집을 저장하고 창을 닫은 뒤 업데이트해 주세요");const url=new URL(location.href);url.searchParams.set("appUpdate",Date.now());location.replace(url.href)};
   render();load(); refreshTimer=setInterval(()=>{if(!$("#sheet").classList.contains("open")&&document.visibilityState==="visible")load(true)},90000);
 }
 document.addEventListener("visibilitychange",()=>{if(K&&$("#main")&&document.visibilityState==="visible")load(true)});
@@ -980,7 +983,7 @@ function bind(){
   $$("#main [data-review-filter]").forEach(el=>el.onclick=()=>{REVIEWF=el.dataset.reviewFilter;LS.set("sw-review-filter",REVIEWF);render()});
   $$("#main [data-pick]").forEach(el=>el.onclick=ev=>{ev.stopPropagation();PREDATE=el.dataset.pick;TAB="topics";LS.set("sw-tab",TAB);$$("nav.bot button").forEach(x=>x.classList.toggle("on",x.dataset.tab===TAB));render();window.scrollTo(0,0)});
 }
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})})}).catch(()=>{});
 boot();
 </script>
 </body>
