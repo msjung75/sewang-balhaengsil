@@ -18,6 +18,19 @@
   let deferredPrompt = null;
   let installObserved = false;
   let busy = false;
+  const section = element('pwaInstall');
+  const LATER_KEY = 'sw-install-later', LATER_DAYS = 14;
+  const laterUntil = () => { try { return Number(localStorage.getItem(LATER_KEY)) || 0; } catch (_) { return 0; } };
+  if (section && guide.parentNode) {
+    const later = document.createElement('button');
+    later.type = 'button'; later.className = 'pwa-install-later'; later.id = 'pwaInstallLater';
+    later.textContent = `나중에 (${LATER_DAYS}일 동안 숨기기)`;
+    later.addEventListener('click', () => {
+      try { localStorage.setItem(LATER_KEY, String(Date.now() + LATER_DAYS * 86400000)); } catch (_) {}
+      render();
+    });
+    guide.parentNode.appendChild(later);
+  }
 
   function platformInstructions() {
     if (ios) {
@@ -35,6 +48,7 @@
   function render() {
     const installed = standalone.matches || navigator.standalone === true;
     document.body.dataset.appInstalled = String(installed);
+    if (section) section.hidden = installed || (!installObserved && laterUntil() > Date.now());
     instructions.innerHTML = platformInstructions();
     button.disabled = busy;
     button.hidden = installed || installObserved;
