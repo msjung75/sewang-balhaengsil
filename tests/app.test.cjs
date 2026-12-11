@@ -218,7 +218,7 @@ test('all registered episodes appear in the review queue and status filters keep
     { rel: 'future/running', title: '새 사진 제작 중', status: 'running' },
     { rel: 'unscheduled/failed', title: '원본 확인 요청', status: 'failed', reason: '사진을 확인해 주세요' }
   ];
-  h.run('S.review_queue=__queue;TAB="today";render()');
+  h.run('S.review_queue=__queue;TAB="operations";render()');
   const reviewSection=()=>{const el=new Element();el.innerHTML=h.run('reviewBox()');return el};
   assert.match(h.el('main').innerHTML, /발행 전 검토/);
   assert.equal(reviewSection().querySelectorAll('[data-open]').length, 3);
@@ -372,8 +372,8 @@ test('quiet history refresh preserves the search input node and text while updat
   assert.equal(h.el('hCount').textContent,'검색 결과 2개 · 2개 표시');
 });
 
-test('today history shortcut opens the full confirmed archive without losing older records', () => {
-  const h=harness();h.context.__historyState=historyFixture();h.run('S=__historyState;TAB="today";render()');
+test('operations history shortcut opens the full confirmed archive without losing older records', () => {
+  const h=harness();h.context.__historyState=historyFixture();h.run('S=__historyState;TAB="operations";render()');
   assert.match(h.el('goHistory').textContent,/인스타 243개/);
   h.el('goHistory').onclick();
   assert.equal(h.run('TAB'),'cal');assert.equal(h.run('CALF'),'past');
@@ -472,4 +472,62 @@ test('the common sender preserves explicitly captured stale or empty epochs for 
   const commands=h.context.__puts.map(item=>JSON.parse(Buffer.from(item.bytes).subarray(1).toString('utf8')));
   assert.equal(commands[0].body.review_epoch,'captured-before-reset');
   assert.equal(commands[1].body.review_epoch,'');
+});
+
+test('home lists previews awaiting approval and failed items without opening the operations screen', () => {
+  const h = harness();
+  h.context.__queue = [
+    { rel: 'ep/ready', title: '승인할 회차', status: 'review' },
+    { rel: 'ep/running', title: '제작 중 회차', status: 'running' },
+    { rel: 'ep/failed', title: '실패 회차', status: 'failed', reason: '사진이 흐립니다' }
+  ];
+  h.run('S.review_queue=__queue;TAB="today";render()');
+  const html = h.el('main').innerHTML;
+  assert.match(html, /승인 기다리는 콘텐츠/); assert.match(html, /다시 손볼 콘텐츠/); assert.match(html, /완성본 1개를 만드는 중/);
+  assert.match(html, /사진이 흐립니다/);
+  const opens = h.document.querySelectorAll('.home-queue [data-open]').map(el => el.dataset.open);
+  assert.deepEqual(opens, ['ep/ready', 'ep/failed']);
+  assert.deepEqual(h.document.querySelectorAll('.home-queue [data-produce]').map(el => el.dataset.produce), ['ep/failed']);
+});
+
+test('home stays quiet when nothing waits for approval', () => {
+  const h = harness(); h.run('S.review_queue=[];TAB="today";render()');
+  assert.doesNotMatch(h.el('main').innerHTML, /home-queue/);
+});
+
+test('tapping a picked photo no longer removes it; explicit buttons remove it or make it the cover', () => {
+  const h = harness();
+  h.context.__files = [{ name: 'a.jpg', type: 'image/jpeg', size: 1e6 }, { name: 'b.jpg', type: 'image/jpeg', size: 2e6 }, { name: 'c.jpg', type: 'image/jpeg', size: 1e6 }];
+  h.run('PICK=__files.slice();showPick()');
+  const tile = h.el('pv').children[0]; if (tile.onclick) tile.onclick();
+  assert.equal(h.run('PICK.length'), 3);
+  assert.match(h.el('pinfo').textContent, /3개 골랐습니다 · 약 4\.0MB/);
+  h.document.querySelectorAll('[data-pick-first]').find(el => el.dataset.pickFirst === '2').onclick({ stopPropagation() {} });
+  assert.deepEqual(plain(h.run('PICK.map(f=>f.name)')), ['c.jpg', 'a.jpg', 'b.jpg']);
+  h.document.querySelectorAll('[data-pick-remove]').find(el => el.dataset.pickRemove === '1').onclick({ stopPropagation() {} });
+  assert.deepEqual(plain(h.run('PICK.map(f=>f.name)')), ['c.jpg', 'b.jpg']);
+});
+
+test('an interrupted upload resumes with only the files that were not sent yet', async () => {
+  const h = harness(); fillPhoto(h); h.el('pO').checked = false;
+  h.context.__files = [{ name: 'a.jpg', type: 'image/jpeg' }, { name: 'b.jpg', type: 'image/jpeg' }, { name: 'c.jpg', type: 'image/jpeg' }];
+  h.context.__puts = []; h.context.__commands = []; h.context.__fail = true;
+  h.run('PICK=__files.slice();showPick();shrink=async f=>({name:f.name,bytes:new Uint8Array([1])});enc=async b=>b;ghPut=async(path)=>{if(__fail&&__puts.length===1){__fail=false;throw new Error("network down")}__puts.push(path)};send=async(...args)=>__commands.push(args);start=()=>{}');
+  await h.run('sendPhotos()');
+  assert.equal(h.context.__commands.length, 0); assert.equal(h.context.__puts.length, 1);
+  assert.match(h.el('pmsg').textContent, /1개는 이미 올렸습니다/);
+  assert.equal(h.el('pGo').textContent, '나머지 이어서 보내기');
+  await h.run('sendPhotos()');
+  assert.equal(h.context.__puts.length, 3);
+  assert.equal(new Set(h.context.__puts).size, 3);
+  const files = h.context.__commands[0][3];
+  assert.deepEqual(plain(files.map(f => f.orig)), ['a.jpg', 'b.jpg', 'c.jpg']);
+  assert.deepEqual(plain(files.map(f => 'inbox/' + f.name)), plain(h.context.__puts));
+  assert.equal(h.run('UPDONE.size'), 0); assert.equal(h.run('UPSET'), null);
+});
+
+test('photo memo text is kept in local storage so a closed app does not lose it', () => {
+  const h = harness(); fillPhoto(h); h.run('savePhotoDraft()');
+  const saved = JSON.parse(h.run('localStorage.getItem("sw-photo-draft")'));
+  assert.equal(saved.pT, '테스트 매장'); assert.equal(saved.pN, '첫 사진을 표지로');
 });

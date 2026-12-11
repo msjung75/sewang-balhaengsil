@@ -44,6 +44,7 @@ function syntheticPNG() {
   return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]), chunk('IHDR', header), chunk('IDAT', zlib.deflateSync(pixels)), chunk('IEND', Buffer.alloc(0))]);
 }
 const image = syntheticPNG(), uploadFile = path.join(fixtureDir, 'synthetic-upload.png'); fs.writeFileSync(uploadFile, image);
+const blobs = new Map();
 const media = new Map([['fixture-card-v1', image], ['fixture-photo-v1', image]]), inbox = new Map();
 const minute = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ');
 const today = minute().slice(0, 10), midnight = Date.parse(today + 'T00:00:00Z');
@@ -98,16 +99,25 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && pathname === '/config.json') return respond(res, 200, JSON.stringify(config), 'application/json');
     if (req.method === 'GET' && pathname === '/__fixture/status') return respond(res, 200, JSON.stringify({ fixtureDir, uploadFile, episodes: episodeCount, results: state.results }), 'application/json');
     if (req.method === 'GET' && pathname.startsWith('/mock-post/')) return respond(res, 200, '<!doctype html><meta charset="utf-8"><h1>로컬 가상 게시 완료</h1><p>실제 서비스에는 전송하지 않았습니다.</p>', 'text/html; charset=utf-8');
+    const blobPrefix = '/repos/test/app/git/blobs/';
+    if (req.method === 'GET' && pathname.startsWith(blobPrefix)) {
+      if (req.headers.authorization !== 'Bearer local-fixture-token') return respond(res, 401, '{"message":"Fixture auth required"}', 'application/json');
+      const bytes = blobs.get(pathname.slice(blobPrefix.length));
+      return bytes ? respond(res, 200, JSON.stringify({ encoding: 'base64', content: bytes.toString('base64'), size: bytes.length }), 'application/json') : respond(res, 404, '{"message":"Not Found"}', 'application/json');
+    }
     const apiPrefix = '/repos/test/app/contents/';
     if (pathname.startsWith(apiPrefix)) {
       if (req.headers.authorization !== 'Bearer local-fixture-token') return respond(res, 401, '{"message":"Fixture auth required"}', 'application/json');
       const filePath = pathname.slice(apiPrefix.length);
       if (req.method === 'GET') {
         log({ event: 'read', path: filePath });
-        if (filePath === 'd/state.bin') return respond(res, 200, pack(state));
-        if (filePath === 'd/ping.json') return respond(res, 200, JSON.stringify({ at: minute(), server: 'local-fixture' }), 'application/json');
-        if (filePath.startsWith('d/m/')) { const bytes = media.get(filePath.slice(4).replace(/\.bin$/, '')); return bytes ? respond(res, 200, pack(bytes)) : respond(res, 404, 'No fixture media'); }
-        return respond(res, 404, 'Unknown fixture path');
+        let bytes = null;
+        if (filePath === 'd/state.bin') bytes = pack(state);
+        else if (filePath === 'd/ping.json') bytes = Buffer.from(JSON.stringify({ at: minute(), server: 'local-fixture' }));
+        else if (filePath.startsWith('d/m/')) { const found = media.get(filePath.slice(4).replace(/\.bin$/, '')); if (found) bytes = pack(found); }
+        if (!bytes) return respond(res, 404, '{"message":"Not Found"}', 'application/json');
+        const sha = crypto.createHash('sha1').update(bytes).digest('hex'); blobs.set(sha, bytes);
+        return respond(res, 200, JSON.stringify({ path: filePath, sha, size: bytes.length }), 'application/json');
       }
       if (req.method === 'PUT' && filePath.startsWith('inbox/')) {
         const parts = []; for await (const part of req) parts.push(part);
