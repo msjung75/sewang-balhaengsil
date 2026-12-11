@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세왕 발행실">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="sewang-app-version" content="20261211.1">
+<meta name="sewang-app-version" content="20261211.2">
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
@@ -187,6 +187,32 @@ details[open]>summary{margin-bottom:10px}pre.src{font-size:14px;line-height:1.85
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .pwa-install{max-width:800px;margin:16px auto 0;padding:0 20px}.pwa-install-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}.pwa-install-head{display:flex;align-items:center;gap:12px}.pwa-install-head img{width:48px;height:48px;border-radius:12px;flex:none}.pwa-install-copy{flex:1;min-width:0}.pwa-install-copy strong{font-size:16px;display:block}.pwa-install-copy p{font-size:13px;color:var(--muted);margin:3px 0 0}.pwa-install .btn{flex:none;min-height:44px}.pwa-install details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.pwa-install summary{color:var(--accent-ink);font-size:13px;font-weight:650;cursor:pointer}.pwa-install ol{padding-left:22px;margin:10px 0 6px;font-size:14px}.pwa-install li{margin:7px 0}.pwa-install-note{font-size:12px;color:var(--muted);margin:10px 0 0}.pwa-install-status{font-size:12px;color:var(--ok);margin:8px 0 0}.pwa-install-status:empty{display:none}body:has(.pwa-install) .login{min-height:calc(100svh - 148px)}body[data-app-installed=true] .pwa-install-box{padding:12px 16px}body[data-app-installed=true] .pwa-install-head img{width:36px;height:36px}body[data-app-installed=true] .pwa-install-copy strong{font-size:14px}@media(max-width:420px){.pwa-install{padding:0 14px;margin-top:12px}.pwa-install-head{flex-wrap:wrap}.pwa-install .btn{margin-left:60px;width:calc(100% - 60px)}.pwa-install-copy p{font-size:12px}}
 #pwaInstallButton[hidden]{display:none!important}
+.app-tools[hidden]{display:none!important}
+.home-title{font-size:24px;margin:8px 0 4px;letter-spacing:-.02em}.home-title em{font-style:normal;color:var(--accent)}
+.home-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:14px 0;cursor:pointer;box-shadow:0 6px 20px #0000000d}
+.home-card:active{transform:scale(.99)}
+.home-cover{height:min(36vh,330px);width:100%;background:var(--surface-3);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.home-cover img{width:100%;height:100%;object-fit:cover;border-radius:0;max-height:none}
+.home-body{padding:14px 16px 16px;order:-1}.home-body .ttl{font-size:17px;margin:8px 0 4px;word-break:keep-all}.home-body .btn{margin-top:10px}
+.home-cta{color:var(--accent-ink);font-weight:650;font-size:14px;margin-top:6px}
+.pill{display:inline-block;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:650}.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.fail{background:var(--fail-bg);color:var(--fail)}
+.home-list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.home-row{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 16px;cursor:pointer}.home-row:last-child{border-bottom:0}.home-row b{display:block;font-weight:600}.home-row small{color:var(--muted)}
+.home-auto{display:flex;flex-direction:column;gap:3px;background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:14px;padding:14px 16px;margin:16px 0}.home-auto small{color:var(--muted)}.home-auto span{font-size:13px;color:var(--muted)}.home-auto .btn{align-self:flex-start;margin-top:8px}
+.simple-shortcuts.big .card{padding:22px 16px}.simple-shortcuts.big b{font-size:18px}
+.stage-banner{display:flex;flex-direction:column;gap:2px;border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--surface-3)}.stage-banner b{font-size:17px}.stage-banner span{font-size:13px;color:var(--muted)}
+.stage-banner.done{background:var(--ok-bg)}.stage-banner.done b{color:var(--ok)}.stage-banner.draft,.stage-banner.raw{background:var(--warn-bg)}.stage-banner.draft b,.stage-banner.raw b{color:var(--warn)}
+.card-shot{margin:0;position:relative;flex:none;scroll-snap-align:start}.card-shot figcaption{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:650;border-radius:999px;padding:2px 9px}
+.fold{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface)}.fold summary{cursor:pointer;font-weight:650;color:var(--ink-2)}
+.chat{margin:22px 0 6px;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}.chat h2{margin-top:0}
+.chat-log{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px;max-height:280px;overflow:auto}
+.bubble{max-width:86%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.5;word-break:keep-all}.bubble small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.bubble.me{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}.bubble.them{align-self:flex-start;background:var(--surface-3);border-bottom-left-radius:4px}.bubble.them.fail{background:var(--fail-bg);color:var(--fail)}.bubble.them.wait{color:var(--muted)}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.chip-label{font-size:12px;color:var(--muted);width:100%}
+.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:14px;min-height:38px;cursor:pointer}.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chat-input{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.chat-input textarea{flex:1;min-height:48px;margin:0;border-radius:14px}.chat-input .btn{flex:none;min-height:48px}
+.approve-box{margin:16px 0;padding:16px;border-radius:18px;background:var(--accent-soft);border:1px solid var(--line)}.approve-box h2{margin-top:0}
+
 body[data-app-installed=true] .pwa-install,.pwa-install[hidden]{display:none!important}
 .pwa-install-later{border:0;background:none;color:var(--muted);font-size:13px;padding:8px 4px;margin-top:6px;cursor:pointer;text-decoration:underline}
 .photos .pick-x{position:absolute;top:4px;right:4px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:1;cursor:pointer}
@@ -204,7 +230,7 @@ nav.bot{grid-template-columns:repeat(4,1fr)}.nav-icon{font-size:24px;line-height
   <p id="pwaInstallStatus" class="pwa-install-status" role="status" aria-live="polite"></p>
   <details id="pwaInstallGuide"><summary>설치 방법 보기</summary><div id="pwaInstallInstructions"><ol><li>안드로이드: Chrome 또는 삼성 인터넷에서 이 주소를 여세요.</li><li>브라우저 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</li><li>아이폰: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</li></ol></div><p class="pwa-install-note">설치 후에도 기존 폰 앱 비밀번호로 로그인합니다. 자료 준비와 게시는 맥이 켜져 있을 때 진행됩니다.</p></details></div>
 </section>
-<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261211.1</div><div id="app"></div>
+<div style="text-align:right;padding:4px 16px;font-size:11px;color:#64756c">화면 버전 20261211.2</div><div id="app"></div>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet"><div class="sh"><h3 id="shT"></h3><button class="btn sm" id="shX">닫기</button></div><div id="shB"></div></div>
 <div class="toast" id="toast"></div>
@@ -305,7 +331,7 @@ async function send(type,body,label,files){
   const cmd={id,ts:Date.now(),type,body:payload,files:files||[],from:"phone"};
   await ghPut(`inbox/c_${id}.bin`,await enc(cat(new Uint8Array([82]),TE.encode(JSON.stringify(cmd)))),"폰 명령 "+type);
   const p=pending(); p.push({id,label:label||type,at:new Date().toTimeString().slice(0,5)}); LS.set("sw-pend",p.slice(-20));
-  toast(macAge()!=null&&macAge()<5?"요청을 보냈습니다. 처리 결과는 ‘오늘’에 표시됩니다":"요청을 보관했습니다. 맥이 연결되면 처리됩니다");
+  toast(macAge()!=null&&macAge()<5?"요청을 보냈습니다. 처리 결과는 ‘확인함’에 표시됩니다":"요청을 보관했습니다. 맥이 연결되면 처리됩니다");
   fastPoll();
   return id;
 }
@@ -392,9 +418,9 @@ async function load(quiet){
 function start(){
   savePhotoDraft();
   clearInterval(refreshTimer);
-  $("#app").innerHTML=`<div class="top"><h1><img src="icons/icon-192.png" alt="">세왕 발행실<span style="flex:1"></span><button class="btn sm" id="rf" aria-label="자료 새로고침">새로고침</button><details class="app-tools"><summary>도움</summary><button class="btn sm" id="sourcesShortcut">기사·SNS 열기</button><button class="btn sm" id="updateApp">화면 업데이트</button></details></h1><div class="st" id="stl"></div></div>
+  $("#app").innerHTML=`<div class="top"><h1><img src="icons/icon-192.png" alt="">세왕 발행실<span style="flex:1"></span><button class="btn sm" id="rf" aria-label="자료 새로고침">새로고침</button><details class="app-tools" hidden><summary>도구</summary><button class="btn sm" id="sourcesShortcut">기사·SNS 열기</button><button class="btn sm" id="updateApp">화면 업데이트</button></details></h1><div class="st" id="stl"></div></div>
   <main id="main"><div class="empty">불러오는 중…</div></main>
-  <nav class="bot" aria-label="발행실 메뉴">${[["today","내일 할 일","◉"],["photo","사진 보내기","＋"],["topics","기사·SNS","⌕"],["more","더보기","☰"]].map(([k,l,icon])=>`<button data-tab="${k}" aria-label="${esc(l)}" class="${TAB===k?"on":""}"><span class="nav-icon" aria-hidden="true">${icon}</span>${l}</button>`).join("")}</nav>`;
+  <nav class="bot" aria-label="발행실 메뉴">${[["today","확인함","◉"],["photo","사진 보내기","＋"],["topics","소재 찾기","⌕"],["more","더보기","☰"]].map(([k,l,icon])=>`<button data-tab="${k}" aria-label="${esc(l)}" class="${TAB===k?"on":""}"><span class="nav-icon" aria-hidden="true">${icon}</span>${l}</button>`).join("")}</nav>`;
   $$("nav.bot button").forEach(b=>b.onclick=()=>{if(UPLOADING)return toast("사진 전송이 끝날 때까지 기다려 주세요");savePhotoDraft();TAB=b.dataset.tab;if(TAB==="topics")TF="report";LS.set("sw-tab",TAB);$$("nav.bot button").forEach(x=>x.classList.toggle("on",x===b));render();window.scrollTo(0,0)});
   $("#rf").onclick=()=>load();
   $("#sourcesShortcut").onclick=()=>{if(UPLOADING)return toast("사진 전송 후 열어 주세요");savePhotoDraft();TAB="topics";TF="report";LS.set("sw-tab",TAB);start()};
@@ -535,30 +561,48 @@ function homeModel(s){
  date:actual?s.today:plan?.date||upcoming?.day||s.tomorrow,description:actual?'사진·영상과 캡션을 한 번에 확인한 뒤 승인해 주세요.':plan?.description||'새 거래처 사진이 있으면 먼저 준비합니다.',
  format:plan?.format||'',ready,phase:actual?d.phase:plan?'planned':d.phase,folder:ep.folder||upcoming?.ep?.rel||null};
 }
+// 확인함(홈): 대표님이 볼 것만. 표지를 누르면 완성본·수정 채팅·승인이 한 화면에 열립니다.
+function homeCover(r){const det=detailOf(r.rel)||{};return (det.cards||[])[0]||det.thumb||r.thumb||""}
+function homeCard(r,kind){
+  const status=productionStatus(r.rel)||r.status||"review",note=kind==="fix"?(productionNote(productionJob(r.rel))||r.reason||""):"",cover=homeCover(r);
+  const pill=kind==="ready"?`<span class="pill ok">👀 확인해 주세요</span>`:`<span class="pill fail">${esc(PRODUCTION_LABELS[status]||status)}</span>`;
+  return `<article class="home-card" data-open="${esc(r.rel)}" role="button" tabindex="0">
+   <div class="home-cover">${cover?`<img data-m="${esc(cover)}" alt="">`:`<span>표지 준비 중</span>`}</div>
+   <div class="home-body">${pill}<div class="ttl">${esc(episodeTitle(r))}</div>${note?`<p class="sub">${esc(note)}</p>`:""}
+   <div class="home-cta">${kind==="ready"?"눌러서 보기 · 고치기 · 승인 ›":"눌러서 확인 ›"}</div>
+   ${kind==="fix"&&status==="failed"?`<button class="btn sm primary" data-produce="${esc(r.rel)}">다시 제작</button>`:""}</div></article>`;
+}
+function homeRow(r,meta){return `<button class="home-row" data-open="${esc(r.rel)}"><span class="grow"><b>${esc(episodeTitle(r))}</b><small>${esc(meta)}</small></span><span aria-hidden="true">›</span></button>`}
 function homeQueue(){
  const rows=Array.isArray(S.review_queue)?S.review_queue.filter(r=>r&&r.rel):[],statusOf=r=>productionStatus(r.rel)||r.status||"review";
  const ready=rows.filter(r=>reviewGroup(statusOf(r))==="review"&&reviewRelCurrent(r.rel));
  const fix=rows.filter(r=>["failed","blocked","needs_input","unavailable"].includes(statusOf(r)));
- const working=rows.filter(r=>reviewGroup(statusOf(r))==="working").length;
- if(!ready.length&&!fix.length&&!working)return "";
- const item=(r,group)=>{const status=statusOf(r),note=productionNote(productionJob(r.rel))||r.reason||"";
-  return `<div class="home-q-item"><div class="row">${r.thumb?TH(r.thumb):""}<div class="grow"><div class="ttl">${esc(episodeTitle(r))}</div><div class="meta">${kindBadge(r.kind)}<span class="badge ${group==="ready"?"ok":"fail"}">${esc(PRODUCTION_LABELS[status]||status)}</span></div>${group==="fix"&&note?`<p class="sub">${esc(note)}</p>`:""}</div></div>
-   <div class="acts">${group==="ready"?`<button class="btn sm primary" data-open="${esc(r.rel)}">미리보기 · 승인</button>`:`${status==="failed"?`<button class="btn sm primary" data-produce="${esc(r.rel)}">다시 제작</button>`:""}<button class="btn sm" data-open="${esc(r.rel)}">회차 확인</button>`}</div></div>`};
- const more=(list,n)=>list.length>n?`<button class="btn sm block" data-phone-tab="operations">${list.length-n}개 더 보기</button>`:"";
- return `<section class="home-queue" aria-label="대표님 확인할 일">
-  ${ready.length?`<h2>승인 기다리는 콘텐츠 <span class="badge ok">${ready.length}개</span></h2><p class="sub">미리보기와 최종 캡션을 확인한 뒤 승인한 회차만 게시합니다.</p>${ready.slice(0,3).map(r=>item(r,"ready")).join("")}${more(ready,3)}`:""}
-  ${fix.length?`<h2>다시 손볼 콘텐츠 <span class="badge fail">${fix.length}개</span></h2>${fix.slice(0,3).map(r=>item(r,"fix")).join("")}${more(fix,3)}`:""}
-  ${working?`<p class="sub home-q-working">⚙️ 완성본 ${working}개를 만드는 중입니다. 끝나면 여기에 승인 목록으로 뜹니다.</p>`:""}
- </section>`;
+ const working=rows.filter(r=>reviewGroup(statusOf(r))==="working");
+ const m=homeModel(S);
+ if(m.ready&&m.folder&&!ready.some(r=>r.rel===m.folder))ready.unshift({rel:m.folder,title:m.title});
+ return {ready,fix,working,m};
 }
 function vToday(){
- const m=homeModel(S),stage=m.ready?'대표님 확인 차례':m.phase==='needs_setup'?'연결 확인 중':m.phase==='needs_review'?'내용 확인 중':m.phase==='drafting'?'콘텐츠 만드는 중':'주제를 정했습니다';
- const queue=homeQueue();
- $("#main").innerHTML=`${queue.includes("승인 기다리는")?queue:""}<section class="simple-hero"><div class="simple-kicker">${m.ready?'확인할 미리보기':esc(m.date===S.tomorrow?'내일 올릴 콘텐츠':'다음 콘텐츠')} · ${esc(m.date||'')}</div><h2>${esc(m.title)}</h2><p>${esc(m.description)}</p>${m.format?`<span class="badge">${esc(m.format)}</span>`:''}<div class="simple-stage">${esc(stage)}</div>${m.ready?`<a class="btn primary block" href="https://t.me/sewang_insta_bot" target="_blank" rel="noopener">미리보기 확인하고 승인</a>${m.folder?`<button class="btn block" style="margin-top:8px" data-open="${esc(m.folder)}">앱에서 바로 미리보기</button>`:''}`:'<div class="simple-next">오전 8시 텔레그램으로 미리보기를 보내드립니다.<br>대표님이 승인한 뒤 게시합니다.</div>'}<button class="btn block" data-phone-tab="topics">다른 주제 보기</button></section>${queue.includes("승인 기다리는")?"":queue}<div class="simple-shortcuts"><button class="card" data-phone-tab="photo"><b>＋ 사진 보내기</b><span>매장 사진과 한 줄 메모</span></button><button class="card" data-phone-tab="topics"><b>⌕ 기사·SNS 찾기</b><span>원문 보고 소재 고르기</span></button></div><details class="section-fold" ${pending().length?"open":""}><summary>최근 요청 · 처리 결과${pending().length?` · 처리 대기 ${pending().length}건`:""}</summary>${pendBox()||'<p>처리할 요청이 없습니다.</p>'}</details>`;
+ const q=homeQueue(),{ready,fix,working,m}=q,shown=new Set([...ready,...fix,...working].map(r=>r.rel));
+ const upcoming=(S.days||[]).filter(d=>d.day>=S.today&&d.ep&&!d.ep.posted&&!shown.has(d.ep.rel)).slice(0,3);
+ const nothing=!ready.length&&!fix.length;
+ const stage=m.phase==='needs_review'?'내용 확인 중':m.phase==='drafting'?'만드는 중':m.phase==='needs_setup'?'연결 확인 중':'주제 정함';
+ $("#main").innerHTML=`<section class="home-queue" aria-label="대표님 확인할 일">
+  <h2 class="home-title">${ready.length?`확인할 콘텐츠 <em>${ready.length}개</em>`:fix.length?"고칠 콘텐츠가 있어요":"지금 확인할 콘텐츠가 없어요"}</h2>
+  <p class="sub">${ready.length?"표지를 누르면 디자인 완성본이 열립니다. 고칠 점은 채팅으로, 좋으면 승인만 누르세요.":"완성본이 준비되면 여기에 표지로 뜹니다."}</p>
+  ${ready.map(r=>homeCard(r,"ready")).join("")}
+  ${fix.length?`<h2>고쳐야 할 콘텐츠 <span class="badge fail">${fix.length}개</span></h2>${fix.map(r=>homeCard(r,"fix")).join("")}`:""}
+  ${working.length?`<h2>⚙️ 디자인 완성본 ${working.length}개 만드는 중</h2><div class="home-list">${working.map(r=>homeRow(r,"끝나면 위에 표지로 뜹니다")).join("")}</div>`:""}
+ </section>
+ ${!m.ready?`<div class="home-auto"><small>매일 자동 콘텐츠 · ${esc(dlabel(m.date||S.tomorrow))}</small><b>${esc(m.title)}</b><span>${esc(stage)} · 오전 8시에 미리보기가 준비됩니다</span><button class="btn sm" data-phone-tab="topics">다른 주제로</button></div>`:""}
+ ${upcoming.length?`<h2>예약된 콘텐츠</h2><div class="home-list">${upcoming.map(d=>homeRow(d.ep,`${dlabel(d.day)} ${d.day.slice(5)} 게시 예정`)).join("")}</div>`:""}
+ <div class="simple-shortcuts ${nothing?"big":""}"><button class="card" data-phone-tab="photo"><b>＋ 사진 보내기</b><span>매장 사진과 한 줄 메모</span></button><button class="card" data-phone-tab="topics"><b>⌕ 소재 찾기</b><span>기사·SNS에서 고르기</span></button></div>
+ <details class="section-fold" ${pending().length?"open":""}><summary>보낸 요청 · 처리 결과${pending().length?` · 처리 대기 ${pending().length}건`:""}</summary>${pendBox()||'<p>처리할 요청이 없습니다.</p>'}</details>`;
  bind();
+ $$("#main .home-card").forEach(el=>el.onkeydown=ev=>{if(ev.key==="Enter")el.onclick(ev)});
 }
 function vMore(){
- $("#main").innerHTML=`<h2>필요할 때 확인하세요</h2><div class="more-list"><button data-phone-tab="cal">지난 게시물·일정 <span>›</span></button><button data-phone-tab="workflow">앞으로의 발행 계획 <span>›</span></button><button data-phone-tab="operations">제작·검토 상세 <span>›</span></button><button id="simpleUpdate">화면 업데이트 <span>↻</span></button></div><details class="section-fold"><summary>연결·운영 정보</summary><p class="sub">최근 자료 ${esc(S.at||'미확인')} · 화면 20261211.1</p><p class="sub">자동 조사 07:15 · 후보 07:30 · 미리보기 08:00</p><p class="sub">스토리·유튜브도 완성본을 확인하고 승인한 뒤 게시합니다.</p><button id="simpleLogout" class="btn">로그아웃</button></details>`;
+ $("#main").innerHTML=`<h2>필요할 때 확인하세요</h2><div class="more-list"><button data-phone-tab="cal">지난 게시물·일정 <span>›</span></button><button data-phone-tab="workflow">앞으로의 발행 계획 <span>›</span></button><button data-phone-tab="operations">제작·검토 상세 <span>›</span></button><button id="simpleUpdate">화면 업데이트 <span>↻</span></button></div><details class="section-fold"><summary>연결·운영 정보</summary><p class="sub">최근 자료 ${esc(S.at||'미확인')} · 화면 20261211.2</p><p class="sub">자동 조사 07:15 · 후보 07:30 · 미리보기 08:00</p><p class="sub">스토리·유튜브도 완성본을 확인하고 승인한 뒤 게시합니다.</p><button id="simpleLogout" class="btn">로그아웃</button></details>`;
  bind();$("#simpleUpdate").onclick=()=>$("#updateApp").click();$("#simpleLogout").onclick=logout;
 }
 function vOperations(){
@@ -824,7 +868,7 @@ function topicSheet(t){
    <label>메모 — 넣을 것·뺄 것·참고 매장<textarea id="tN" style="min-height:64px"></textarea></label>
    <label class="chk" style="margin-top:12px"><input type="checkbox" id="tU"> 우선 제작 요청</label>
    <div class="acts"><button class="btn primary block" id="tGo">📸 인스타 자료 만들기</button>${own?"":`<button class="btn sm" id="tX">후보에서 빼기</button>`}${!own&&t.url?`<button class="btn sm" id="tDeep">🔎 Claude 심층 분석 요청</button>`:""}</div>
-   <p class="sub">제작 요청을 보냅니다. 완성된 카드·릴스·캡션은 ‘오늘’ 또는 ‘일정’에서 확인하고 승인한 뒤 게시합니다.</p>`);
+   <p class="sub">제작 요청을 보냅니다. 완성된 카드·릴스·캡션은 ‘확인함’ 또는 ‘일정’에서 확인하고 승인한 뒤 게시합니다.</p>`);
   $("#tGo").onclick=async()=>{
     const title=own?$("#tT").value.trim():t.title; if(!title) return toast("주제를 적어 주세요");
     $("#tGo").disabled=true;
@@ -861,12 +905,23 @@ function epOf(rel){
   const item=(S.review_queue||[]).find(x=>x.rel===rel)||(S.unscheduled||[]).find(x=>x.rel===rel)||(S.workflow&&S.workflow.candidates||[]).find(x=>x.rel===rel);
   return [null,item];
 }
+// 수정 지시: 고르기(어느 장·어떻게) + 채팅처럼 적기. 보낸 요청과 맥의 처리 결과를 대화처럼 보여 줍니다.
+const REVISE_CHIPS_CARD=["글씨 크게","문구 더 짧게","가게 이름 강조","표지 사진 바꾸기","사진 순서 바꾸기","색감 밝게","다른 디자인으로"];
+const REVISE_CHIPS_VIDEO=["자막 크게","더 짧게(15초)","첫 장면 바꾸기","사진 순서 바꾸기","음악 바꾸기","색감 밝게","가게 이름 강조"];
+function reviseNote(target,quick,typed){return [target&&target!=="전체"?`[${target}]`:"",quick.join(", "),typed].filter(Boolean).join(" ")}
+function chatAll(){return LS.get("sw-chat",{})}
+function chatAdd(rel,entry){const all=chatAll();all[rel]=(all[rel]||[]).concat({...entry,at:new Date().toTimeString().slice(0,5)}).slice(-20);LS.set("sw-chat",all)}
+function chatLog(rel,det){
+  const mine=chatAll()[rel]||[],results=(S&&S.results)||[];
+  const rows=mine.map(m=>{const r=results.find(x=>x.id===m.id);return `<div class="bubble me">${esc(m.text)}<small>${esc(m.at)}</small></div>${r?`<div class="bubble them ${r.ok?"":"fail"}">${r.ok?"✅ ":"⚠️ "}${esc(r.msg)}<small>${esc(r.at||"")}</small></div>`:`<div class="bubble them wait">⏳ 맥에 전달했습니다. 고친 완성본이 오면 위 미리보기가 바뀝니다.</div>`}`}).join("");
+  return rows||`<div class="bubble them">어디를 어떻게 고칠지 알려 주세요. 예) “2장 글씨 크게”, “첫 장 사진을 떡볶이로”</div>`;
+}
 function openEp(rel){
   if(!reviewRelCurrent(rel)){toast("검토 목록이 새로 구성됐습니다. 현재 목록에서 회차를 선택해 주세요");return}
   const previewEpoch=reviewEpoch(),reviewProof=previewEpoch?{review_epoch:previewEpoch}:{};
   const det=detailOf(rel), [d,e]=epOf(rel);
   const title=episodeTitle(e||{rel}),job=productionJob(rel),production=productionStatus(rel);
-  const productionPanel=production?`<div class="alert ${production==="failed"?"fail":["review","ready","completed"].includes(production)?"ok":"info"}"><b>${esc(PRODUCTION_LABELS[production]||production)}</b>${productionNote(job)?`<br>${esc(productionNote(job))}`:""}</div>${["failed","needs_input","needs_production","cancelled"].includes(production)?`<button class="btn sm block" style="margin-bottom:10px" id="eProduce">${production==="failed"?"다시 제작":"완성본 제작 요청"}</button>`:""}`:"";
+  const productionPanel=production&&!["review","ready","completed"].includes(production)?`<div class="alert ${production==="failed"?"fail":["review","ready","completed"].includes(production)?"ok":"info"}"><b>${esc(PRODUCTION_LABELS[production]||production)}</b>${productionNote(job)?`<br>${esc(productionNote(job))}`:""}</div>${["failed","needs_input","needs_production","cancelled"].includes(production)?`<button class="btn sm block" style="margin-bottom:10px" id="eProduce">${production==="failed"?"다시 제작":"완성본 제작 요청"}</button>`:""}`:"";
   if(!det){
     openSheet(title,`${productionPanel}${e&&e.thumb?`<img class="th" style="width:100%;height:auto;max-height:60vh;object-fit:contain" data-m="${esc(e.thumb)}">`:""}
      ${e&&e.posted?`<p>게시됨 ${esc(e.posted.at||"")}</p>${e.posted.permalink?`<a class="btn primary" href="${esc(e.posted.permalink)}" target="_blank" rel="noopener">인스타에서 보기</a>`:""}`:`<p class="sub">상세 자료를 준비하고 있습니다. 원본과 제작 상태를 확인한 뒤 새로고침해 주세요.</p>`}`);
@@ -876,38 +931,46 @@ function openEp(rel){
   const chk=det.check||{items:[],verdict:"ok"}, posted=e&&e.posted;
   const ready=!!(productionAllowsReview(rel)&&det.preview_ready!==false&&det.publication_preview&&det.publication_preview.fingerprint&&(det.video||(det.cards||[]).length)&&String(det.caption||"").trim());
   const warnOnly=chk.verdict==="warn";
+  const cardCount=(det.cards||[]).length,stage=det.video||cardCount?["done","🎨 디자인 완성본","글씨·디자인이 들어간, 실제로 게시될 모습입니다."]:det.draft?["draft","📝 초안 · 디자인 전","사진을 이어 붙인 확인용입니다. 글씨·음악은 완성본에서 들어갑니다."]:(det.raw_n||det.raw_video_n)?["raw","📷 보낸 원본 · 디자인 전","디자인 완성본을 만들고 있습니다. 순서나 뺄 사진은 아래 채팅으로 알려 주세요."]:["wait","⏳ 완성본 만드는 중","준비되면 이 화면에 디자인 완성본이 뜹니다."];
+  const badItems=(chk.items||[]).filter(i=>i.level==="fail"||i.level==="warn");
   openSheet(title,`
+   <div class="stage-banner ${stage[0]}"><b>${stage[1]}</b><span>${stage[2]}</span></div>
    ${productionPanel}
    ${det.video?`<video controls playsinline preload="metadata" data-m="${esc(det.video)}" poster=""></video><div class="sub">미리보기 화질(480p) — 실제 게시는 원본</div>`:""}
-   ${!det.video&&det.cards.length?`<div class="strip">${det.cards.map(k=>`<img data-m="${esc(k)}" alt="">`).join("")}</div><div class="sub">카드 ${det.cards.length}장 — 옆으로 넘기기</div>`:""}
-   ${det.draft?`<video controls playsinline preload="metadata" data-m="${esc(det.draft)}"></video><div class="alert info" style="margin-top:6px">📷 등록한 사진을 이어 붙인 <b>미리보기 초안</b>입니다(소리·자막 없음). 글자·음악·캡션이 들어간 완성본 제작은 다음 단계입니다. 순서나 뺄 사진은 아래 ‘수정 요청’에 적어 주세요.</div>`:""}
-   ${!det.draft&&det.raw_n&&!det.video&&!det.cards.length?`<div class="alert warn">${det.draft_state==="만드는 중"?"⏳ 미리보기 초안 만드는 중 (1~2분)":det.draft_state==="실패"?"미리보기 초안을 만들지 못했습니다. 아래 원본 사진을 확인하고 수정 요청을 보내 주세요":"⏳ 미리보기 초안 대기 중"}</div>`:""}
-   ${det.raw&&det.raw.length?`<h2>넣은 사진 ${det.raw_n}장</h2><div class="strip">${det.raw.map(k=>`<img data-m="${esc(k)}" alt="" style="height:220px">`).join("")}</div>`:""}
-   ${det.raw_videos&&det.raw_videos.length?`<h2>넣은 영상 ${det.raw_video_n||det.raw_videos.length}개</h2>${det.raw_videos.map(k=>`<video controls playsinline preload="metadata" data-m="${esc(k)}"></video>`).join("")}<p class="sub">등록한 원본의 확인용 영상입니다. 편집 완성본이 준비되면 위에 표시됩니다.</p>`:""}
-   ${!det.draft&&!det.raw_n&&!det.raw_video_n&&!det.video&&!det.cards.length&&det.thumb?`<img class="th" style="width:100%;height:auto;max-height:70vh;object-fit:contain" data-m="${esc(det.thumb)}" alt=""><div class="sub">표지만 준비되어 있습니다. 완성본이 준비되면 미리보기를 다시 열어 주세요.</div>`:""}
-   ${!det.draft&&!det.raw_n&&!det.raw_video_n&&!det.video&&!det.cards.length&&!det.thumb?`<div class="alert warn">카드·영상 제작 대기 중입니다.</div>`:""}
+   ${!det.video&&cardCount?`<div class="strip">${det.cards.map((k,i)=>`<figure class="card-shot"><img data-m="${esc(k)}" alt="${i+1}장"><figcaption>${i+1}장</figcaption></figure>`).join("")}</div><div class="sub">카드 ${cardCount}장 — 옆으로 넘겨 보세요</div>`:""}
+   ${det.draft?`<video controls playsinline preload="metadata" data-m="${esc(det.draft)}"></video>`:""}
+   ${!det.draft&&det.raw_n&&!det.video&&!cardCount?`<div class="alert warn">${det.draft_state==="만드는 중"?"⏳ 미리보기 초안 만드는 중 (1~2분)":det.draft_state==="실패"?"미리보기 초안을 만들지 못했습니다. 아래 원본 사진을 확인하고 채팅으로 알려 주세요":"⏳ 미리보기 초안 대기 중"}</div>`:""}
+   ${det.raw&&det.raw.length?`<details class="fold" ${stage[0]==="raw"?"open":""}><summary>보낸 원본 사진 ${det.raw_n}장</summary><div class="strip">${det.raw.map(k=>`<img data-m="${esc(k)}" alt="" style="height:220px">`).join("")}</div></details>`:""}
+   ${det.raw_videos&&det.raw_videos.length?`<details class="fold" ${stage[0]==="raw"?"open":""}><summary>보낸 원본 영상 ${det.raw_video_n||det.raw_videos.length}개</summary>${det.raw_videos.map(k=>`<video controls playsinline preload="metadata" data-m="${esc(k)}"></video>`).join("")}</details>`:""}
+   ${!det.draft&&!det.raw_n&&!det.raw_video_n&&!det.video&&!cardCount&&det.thumb?`<img class="th" style="width:100%;height:auto;max-height:70vh;object-fit:contain" data-m="${esc(det.thumb)}" alt="">`:""}
    ${d?`<div class="meta" style="margin-top:8px">${dlabel(d.day)} ${d.day.slice(5)} 예약 · ${kindBadge(e.kind)}<span class="badge">${esc(e.category)}</span></div>`:`<div class="meta">날짜 미정</div>`}
+   ${badItems.length?`<div class="alert ${chk.verdict==="fail"?"fail":"warn"}">${badItems.map(i=>`<b>${esc(i.item)}</b> ${esc(i.msg)}`).join("<br>")}</div>`:""}
+   ${posted?`<div class="alert ok" style="margin-top:12px">이미 게시됨 ${esc(posted.at||"")} ${posted.permalink?`<a href="${esc(posted.permalink)}" target="_blank" rel="noopener">보기</a>`:""}</div>`:""}
+   <h2>게시될 캡션</h2><textarea class="cap" id="eCap">${esc(det.caption||"")}</textarea>
+   <div class="acts"><button class="btn sm" id="eSave">캡션 저장</button><span class="sub" id="eLen"></span></div>
+   ${posted?"":`<section class="chat" aria-label="수정 지시">
+    <h2>✏️ 고칠 점이 있나요?</h2>
+    <p class="sub">버튼을 고르거나 말하듯 적어 보내세요. 맥이 받아서 고친 완성본을 이 화면에 다시 올립니다.</p>
+    <div class="chat-log" id="eChatLog">${chatLog(rel,det)}</div>
+    ${cardCount>1?`<div class="chip-row" aria-label="어느 장"><span class="chip-label">어디를?</span>${["전체",...det.cards.map((_,i)=>`${i+1}장`)].map((t,i)=>`<button type="button" class="chip ${i?"":"on"}" data-target="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}
+    <div class="chip-row" aria-label="빠른 수정"><span class="chip-label">어떻게?</span>${(det.video||det.draft?REVISE_CHIPS_VIDEO:REVISE_CHIPS_CARD).map(t=>`<button type="button" class="chip" data-quick="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div class="chat-input"><textarea id="eRev" rows="2" placeholder="예: 2장 문구를 ‘오늘만 생맥주 반값’으로 바꿔줘"></textarea><button class="btn primary" id="eRevGo" aria-label="수정 요청 보내기">보내기</button></div>
+   </section>
+   <section class="approve-box"><h2>👍 이대로 좋으면 승인</h2>
+   ${!ready?`<div class="alert info">${stage[0]==="done"?"게시 전 점검을 준비하고 있습니다.":"디자인 완성본이 나오면 승인할 수 있습니다."} 잠시 후 새로고침해 주세요.</div>`:""}
+   <label class="chk"><input type="checkbox" id="eChecked" ${!ready||chk.verdict==="fail"?"disabled":""}> 이미지·영상과 캡션을 확인했습니다</label>
+   ${warnOnly?`<label class="chk"><input type="checkbox" id="eW"> 주의 항목을 확인했고 이대로 게시합니다</label>`:""}
+   <button class="btn primary block" style="margin-top:12px" id="ePub" disabled>${chk.verdict==="fail"?"실패 항목이 있어 게시 잠김":!ready?"완성본 준비 후 승인 가능":"내용 확인 후 승인 가능"}</button></section>`}
+   <details class="fold"><summary>날짜 바꾸기 · 점검 · 기타</summary>
+   <label>게시 날짜<select id="eD">${dayOpts(d?d.day:"")}</select></label>
+   <div class="acts"><button class="btn sm" id="eDate">날짜 바꾸기</button><button class="btn sm" id="ePrev">텔레그램 미리보기 다시</button><button class="btn sm" id="eReload">최신 미리보기 다시 열기</button></div>
+   ${d&&!posted?`<button class="btn sm block" style="margin-top:10px" id="eSwap">🔁 이 날 다른 주제로 바꾸기</button>`:""}
    <h2>게시 전 점검 <span class="badge ${chk.verdict}">${LV[chk.verdict]}</span></h2>
    <div class="checks">${chk.items.map(i=>`<div><b class="lv-${i.level}">${esc(i.item)}</b><span>${esc(i.msg)}</span></div>`).join("")}</div>
-   ${posted?`<div class="alert ok" style="margin-top:12px">이미 게시됨 ${esc(posted.at||"")} ${posted.permalink?`<a href="${esc(posted.permalink)}" target="_blank" rel="noopener">보기</a>`:""}</div>`:""}
-   <button class="btn sm block" style="margin-top:8px" id="eReload">최신 미리보기 다시 열기</button>
-   <h2>캡션</h2><textarea class="cap" id="eCap">${esc(det.caption||"")}</textarea>
-   <div class="acts"><button class="btn sm" id="eSave">캡션 저장</button><span class="sub" id="eLen"></span></div>
-   ${posted?"":`<h2>발행 전 최종 확인</h2>
-   <p class="sub">위 이미지·영상과 최종 캡션을 확인하세요. 내용을 수정하면 새 미리보기를 다시 확인해야 합니다.</p>
-   ${!ready?`<div class="alert info">완성본과 게시 전 점검을 준비하고 있습니다. 자료가 갱신되면 미리보기를 다시 열어 주세요.</div>`:""}
-   <label class="chk"><input type="checkbox" id="eChecked" ${!ready||chk.verdict==="fail"?"disabled":""}> 영상·이미지와 최종 캡션을 확인했습니다</label>
-   ${warnOnly?`<label class="chk"><input type="checkbox" id="eW"> 주의 항목을 확인했고 이대로 게시합니다</label>`:""}
-   <button class="btn primary block" style="margin-top:12px" id="ePub" disabled>${chk.verdict==="fail"?"실패 항목이 있어 게시 잠김":!ready?"완성본 준비 후 승인 가능":"내용 확인 후 승인 가능"}</button>`}
-   <h2>바꾸기</h2>
-   <label>게시 날짜<select id="eD">${dayOpts(d?d.day:"")}</select></label>
-   ${d&&!posted?`<button class="btn sm block" style="margin-top:10px" id="eSwap">🔁 이 날 다른 주제로 바꾸기</button>`:""}
-   <div class="acts"><button class="btn sm" id="eDate">날짜 바꾸기</button><button class="btn sm" id="ePrev">텔레그램 미리보기 다시</button></div>
-   <label>수정 요청 (이미지·영상 자체를 고칠 때)<textarea id="eRev" placeholder="예: 3번 카드 숫자 크게, 마지막 장에 연락처 빼기"></textarea></label>
-   <div class="acts"><button class="btn sm" id="eRevGo">수정 요청 보내기</button></div>
    ${det.revise?`<details><summary>지난 수정 요청</summary><pre class="src">${esc(det.revise)}</pre></details>`:""}
    ${det.sources?`<details><summary>검증·출처</summary><pre class="src">${esc(det.sources)}</pre></details>`:""}
-   ${det.request?`<details><summary>제작 요청 메모</summary><pre class="src">${esc(det.request)}</pre></details>`:""}`);
+   ${det.request?`<details><summary>제작 요청 메모</summary><pre class="src">${esc(det.request)}</pre></details>`:""}
+   </details>`);
   hydrate($("#shB"));
   const cap=$("#eCap"),pub=$("#ePub"),confirmed=$("#eChecked");let disarmPublish=()=>{},captionPending=false;
   const canApprove=()=>previewEpoch===reviewEpoch()&&reviewRelCurrent(rel)&&ready&&chk.verdict!=="fail"&&!captionPending&&confirmed&&confirmed.checked&&(!warnOnly||$("#eW").checked)&&cap.value===(det.caption||"");
@@ -922,7 +985,13 @@ function openEp(rel){
   $("#eDate").onclick=async()=>{const v=$("#eD").value;if(!v)return;try{await send("schedule",{date:v,folder:rel,...reviewProof},"날짜 → "+v.slice(5))}catch(e){toast(e.message)}};
   if($("#eSwap")) $("#eSwap").onclick=()=>{SWAPDAY=d.day;PREDATE=null;closeSheet();TAB="topics";LS.set("sw-tab",TAB);$$("nav.bot button").forEach(x=>x.classList.toggle("on",x.dataset.tab===TAB));render();window.scrollTo(0,0)};
   $("#ePrev").onclick=async()=>{try{await send("preview",{folder:rel,...reviewProof},"미리보기 재발송")}catch(e){toast(e.message)}};
-  $("#eRevGo").onclick=async()=>{const n=$("#eRev").value.trim();if(!n)return toast("내용을 적어 주세요");try{await send("revise",{folder:rel,note:n,...reviewProof},"수정 요청");captionPending=true;if(confirmed)confirmed.checked=false;disarmPublish();syncApproval();$("#eRev").value=""}catch(e){toast(e.message)}};
+  const chips=()=>({target:($$("#shB [data-target].on")[0]||{dataset:{}}).dataset.target||"전체",quick:$$("#shB [data-quick].on").map(b=>b.dataset.quick)});
+  $$("#shB [data-target]").forEach(b=>b.onclick=()=>{$$("#shB [data-target]").forEach(x=>x.classList.toggle("on",x===b))});
+  $$("#shB [data-quick]").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+  if($("#eRevGo"))$("#eRevGo").onclick=async()=>{const typed=$("#eRev").value.trim(),c=chips();
+    if(!typed&&!c.quick.length)return toast("고칠 점을 고르거나 적어 주세요");
+    const n=reviseNote(c.target,c.quick,typed),btn=$("#eRevGo");btn.disabled=true;
+    try{const id=await send("revise",{folder:rel,note:n,...reviewProof},"수정 요청");chatAdd(rel,{id,text:n});captionPending=true;if(confirmed)confirmed.checked=false;disarmPublish();syncApproval();$("#eRev").value="";$$("#shB [data-quick].on").forEach(x=>x.classList.remove("on"));$("#eChatLog").innerHTML=chatLog(rel,detailOf(rel)||det)}catch(e){toast(e.message)}finally{btn.disabled=false}};
   if(pub&&chk.verdict!=="fail"&&ready){pub._sync=syncApproval;disarmPublish=armTwice(pub,"한 번 더 누르면 인스타에 게시됩니다",async()=>{
     if(previewEpoch!==reviewEpoch()||!reviewRelCurrent(rel)){confirmed.checked=false;toast("검토 목록이 새로 구성됐습니다. 최신 목록에서 다시 확인해 주세요");syncApproval();return false}
     if(!confirmed.checked){toast("이미지·영상과 최종 캡션 확인을 체크해 주세요");return false}
@@ -943,7 +1012,7 @@ function vPhoto(){
   const localPhotos=(S.photos||[]).slice();
   $("#main").innerHTML=`<h2>사진·영상 보내기</h2>
    <div class="steps"><span class="step ok">1 사진 등록</span><span class="step">2 완성본 제작</span><span class="step">3 대표님 검토</span><span class="step">4 승인 후 발행</span></div>
-   <p class="sub">사진과 메모를 보내면 완성본 제작을 요청합니다. ‘오늘 → 발행 전 검토’에서 이미지·영상과 최종 캡션을 확인한 뒤 승인하세요.</p>
+   <p class="sub">사진과 메모를 보내면 완성본 제작을 요청합니다. ‘확인함’에서 디자인 완성본을 보고, 고칠 점은 채팅으로 보내거나 승인하세요.</p>
    <label class="btn primary block" style="text-align:center;color:#fff;margin-top:10px">사진·영상 고르기<input type="file" id="pf" accept="image/*,video/*" multiple hidden></label>
    <div class="photos" id="pv"></div><p class="sub" id="pinfo" hidden></p>
    <div id="pform" ${PICK.length?"":"hidden"}>
@@ -977,7 +1046,7 @@ function vPhoto(){
     if(!MSEL.size)return toast("사진을 먼저 골라 주세요");
     $("#mGo").disabled=true;
     try{await send("assign_photos",{photos:[...MSEL],title:t,category:$("#mC").value,format:$("#mF").value,date:$("#mD").value,note:$("#mN").value},"사진함 회차: "+t+" "+MSEL.size+"장");
-      MSEL.clear();for(const id of ["mT","mN"])$("#"+id).value="";TAB="today";LS.set("sw-tab",TAB);start();toast("사진 등록을 요청했습니다. 완성본이 준비되면 ‘발행 전 검토’에서 확인하세요")}catch(e){toast(e.message);if($("#mGo"))$("#mGo").disabled=false}};
+      MSEL.clear();for(const id of ["mT","mN"])$("#"+id).value="";TAB="today";LS.set("sw-tab",TAB);start();toast("사진 등록을 요청했습니다. 완성본이 준비되면 ‘확인함’에 표지로 뜹니다")}catch(e){toast(e.message);if($("#mGo"))$("#mGo").disabled=false}};
 }
 const PICKURL=new Map();
 function showPick(){
@@ -1020,10 +1089,10 @@ async function sendPhotos(){
       const sent={name,orig:s.name};UPDONE.set(picked[i],sent);files.push(sent); bar.firstChild.style.width=Math.round(100*(i+1)/(picked.length+1))+"%";
     }
     await send("photos",body,(only?"사진함에 ":"사진 회차: "+title+" ")+picked.length+"장",files);
-    bar.firstChild.style.width="100%"; msg.textContent="보냈습니다. 맥이 받으면 「오늘」에 결과가 뜹니다.";
+    bar.firstChild.style.width="100%"; msg.textContent="보냈습니다. 맥이 받으면 ‘확인함’에 결과가 뜹니다.";
     PICK=[];UPDONE.clear();UPSET=null;for(const url of PICKURL.values())URL.revokeObjectURL(url);PICKURL.clear();
     for(const id of ["pT","pN"])$("#"+id).value="";
-    savePhotoDraft();UPLOADING=false;TAB="today";LS.set("sw-tab",TAB);start();if(!only)toast("사진 등록을 요청했습니다. 완성본이 준비되면 ‘발행 전 검토’에서 확인하세요");
+    savePhotoDraft();UPLOADING=false;TAB="today";LS.set("sw-tab",TAB);start();if(!only)toast("사진 등록을 요청했습니다. 완성본이 준비되면 ‘확인함’에 표지로 뜹니다");
   }catch(e){const sentCount=picked.filter(f=>UPDONE.has(f)).length;toast(e.message,6000);msg.textContent="전송하지 못했습니다: "+e.message+(sentCount?` — ${sentCount}개는 이미 올렸습니다. 다시 누르면 나머지만 보냅니다.`:"");b.disabled=false;if(sentCount)b.textContent="나머지 이어서 보내기";showPick()}
   finally{UPLOADING=false;$$("#main input,#main select,#main textarea").forEach(el=>el.disabled=false)}
 }

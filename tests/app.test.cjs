@@ -474,25 +474,47 @@ test('the common sender preserves explicitly captured stale or empty epochs for 
   assert.equal(commands[1].body.review_epoch,'');
 });
 
-test('home lists previews awaiting approval and failed items without opening the operations screen', () => {
+test('home shows covers to confirm, items to fix and items in production', () => {
   const h = harness();
   h.context.__queue = [
     { rel: 'ep/ready', title: '승인할 회차', status: 'review' },
     { rel: 'ep/running', title: '제작 중 회차', status: 'running' },
     { rel: 'ep/failed', title: '실패 회차', status: 'failed', reason: '사진이 흐립니다' }
   ];
-  h.run('S.review_queue=__queue;TAB="today";render()');
+  h.run('S.review_queue=__queue;S.details["ready"]={cards:["cover-key"],caption:"c"};TAB="today";render()');
   const html = h.el('main').innerHTML;
-  assert.match(html, /승인 기다리는 콘텐츠/); assert.match(html, /다시 손볼 콘텐츠/); assert.match(html, /완성본 1개를 만드는 중/);
-  assert.match(html, /사진이 흐립니다/);
-  const opens = h.document.querySelectorAll('.home-queue [data-open]').map(el => el.dataset.open);
-  assert.deepEqual(opens, ['ep/ready', 'ep/failed']);
+  assert.match(html, /확인할 콘텐츠 <em>1개<\/em>/); assert.match(html, /고쳐야 할 콘텐츠/); assert.match(html, /완성본 1개 만드는 중/);
+  assert.match(html, /사진이 흐립니다/); assert.match(html, /data-m="cover-key"/);
+  assert.deepEqual(h.document.querySelectorAll('.home-card').map(el => el.dataset.open), ['ep/ready', 'ep/failed']);
   assert.deepEqual(h.document.querySelectorAll('.home-queue [data-produce]').map(el => el.dataset.produce), ['ep/failed']);
+  assert.deepEqual(h.document.querySelectorAll('.home-row').map(el => el.dataset.open), ['ep/running']);
 });
 
-test('home stays quiet when nothing waits for approval', () => {
+test('home says plainly when nothing waits for confirmation', () => {
   const h = harness(); h.run('S.review_queue=[];TAB="today";render()');
-  assert.doesNotMatch(h.el('main').innerHTML, /home-queue/);
+  assert.match(h.el('main').innerHTML, /지금 확인할 콘텐츠가 없어요/);
+  assert.equal(h.document.querySelectorAll('.home-card').length, 0);
+});
+
+test('detail shows which stage the visual is in and sends chip and chat revisions as one note', async () => {
+  const h = harness(); h.context.__calls = [];
+  h.run('S.review_queue=[{rel:"episodes/test",title:"회차",status:"review"}];S.details.test={cards:["c1","c2","c3"],caption:"캡션 #a #b #c",check:{items:[],verdict:"ok"},publication_preview:{fingerprint:"fp"}};hydrate=()=>{};send=async(...args)=>{__calls.push(args);return "m1"};openEp("episodes/test")');
+  const body = h.el('shB').innerHTML;
+  assert.match(body, /🎨 디자인 완성본/); assert.match(body, /1장/);
+  h.document.querySelectorAll('[data-target]').find(el => el.dataset.target === '2장').onclick();
+  h.document.querySelectorAll('[data-quick]').find(el => el.dataset.quick === '글씨 크게').onclick();
+  h.el('eRev').value = '가게 이름도 넣어줘';
+  await h.el('eRevGo').onclick();
+  assert.deepEqual(plain(h.context.__calls[0].slice(0, 2)), ['revise', { folder: 'episodes/test', note: '[2장] 글씨 크게 가게 이름도 넣어줘' }]);
+  assert.match(h.el('eChatLog').innerHTML, /\[2장\] 글씨 크게 가게 이름도 넣어줘/);
+  assert.match(h.el('eChatLog').innerHTML, /맥에 전달했습니다/);
+  assert.equal(h.el('ePub').disabled, true);
+});
+
+test('raw photos without a design are labelled as before design', () => {
+  const h = harness();
+  h.run('S.review_queue=[{rel:"episodes/raw",title:"원본",status:"running"}];S.details.raw={cards:[],raw:["r1"],raw_n:1,caption:"",check:{items:[],verdict:"ok"}};hydrate=()=>{};openEp("episodes/raw")');
+  assert.match(h.el('shB').innerHTML, /보낸 원본 · 디자인 전/);
 });
 
 test('tapping a picked photo no longer removes it; explicit buttons remove it or make it the cover', () => {
